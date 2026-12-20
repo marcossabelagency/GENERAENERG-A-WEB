@@ -36,6 +36,8 @@ DÓNDE CAMBIAR COSAS (busca en los HTML)
   Datos legales ......... texto entre corchetes [ ] en aviso-legal.html y privacidad.html
 
 PENDIENTE
+  · Firma de Web y Punto en el pie (bajo los legales): sin enlace de momento. Cuando la agencia
+    tenga dominio, convertirla en enlace (buscar "wyp-firma").
   · Reseñas y valoración 5,0 INVENTADAS: sustituir por reseñas reales de Google antes de publicar.
   · Fotos: Home (5 proyectos), Equipo (equipo, Jorge, 4 miembros), Nuestro trabajo (7 proyectos,
     antes/después) y 3 fotos en cada subpágina de proyecto.
