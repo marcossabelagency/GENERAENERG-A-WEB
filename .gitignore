@@ -1,3 +1,9 @@
 .DS_Store
 Thumbs.db
 *.zip
+launch.json
+
+# Material en bruto del cliente y herramientas locales: nunca a GitHub ni a Netlify
+FOTOS-*/
+.claude/
+PLAN-*.md

@@ -1,0 +1,3 @@
+# Demo privada: que Google no la indexe. Quitar solo al publicar en el dominio con el segundo pago.
+/*
+  X-Robots-Tag: noindex, nofollow
