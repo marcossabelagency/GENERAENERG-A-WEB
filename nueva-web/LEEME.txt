@@ -4,7 +4,7 @@ CLIENTE (enlaces y Trello): Genera Energía
 RONDAS: 0 de 2
 
 QUÉ ES
-  Rediseño completo, hecho desde cero. La web anterior está en la rama main.
+  Rediseño completo, hecho desde cero. La web anterior está en la rama v1-anterior.
   La idea: toda la web pasa bajo un mismo cielo. Al bajar, avanza la hora: amanece, llega el
   mediodía, anochece y vuelve a amanecer. Al cambiar de página, el cielo viaja a otra hora.
 

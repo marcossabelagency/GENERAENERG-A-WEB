@@ -1,4 +1,4 @@
-# Demo de la web nueva (rama v1). Se publica en v1--generaenergia-v-1.netlify.app
+# Demo de la web nueva. La versión anterior está en la rama v1-anterior.
 # Cabeceras de seguridad, caché y noindex: nueva-web/public/_headers
 [build]
   base = "nueva-web"
