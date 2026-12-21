@@ -1,0 +1,168 @@
+/** Textos en español. TODO: lo marcado así lo tiene que validar Jorge (lista completa en LEEME.txt). */
+export const es = {
+  meta: {
+    '/': ['Placas solares en la Marina Alta | Genera Energía', 'Diseñamos, instalamos y legalizamos placas solares, baterías y cargadores de coche en Dénia, Xàbia, Calp y toda la Marina Alta. Estudio gratuito.'],
+    '/servicios': ['Placas, batería y cargador en la Marina Alta | Genera Energía', 'Instalación fotovoltaica llave en mano en la Marina Alta: placas solares, batería y cargador para el coche, con permisos y legalización incluidos.'],
+    '/trabajos': ['Instalaciones solares en la Marina Alta | Genera Energía', 'Fotos reales de instalaciones solares en tejados de teja, cubiertas planas, naves y jardines de la Marina Alta.'],
+    '/nosotros': ['Quiénes somos | Genera Energía, Marina Alta', 'El equipo de Genera Energía estudia tu tejado, instala tus placas y sigue contigo después. Más de 800 instalaciones.'],
+    '/contacto': ['Contacto y estudio gratuito | Genera Energía', 'Cuéntanos cómo es tu casa y cuánto pagas de luz. Te respondemos por WhatsApp, teléfono o correo. Marina Alta.'],
+    '/aviso-legal': ['Aviso legal | Genera Energía', 'Aviso legal y condiciones de uso de la web de Genera Energía.'],
+    '/privacidad': ['Política de privacidad | Genera Energía', 'Qué datos tratamos cuando nos contactas y cómo controlarlos.'],
+    '/cookies': ['Política de cookies | Genera Energía', 'Esta web no usa cookies de seguimiento.'],
+    '/404': ['Página no encontrada | Genera Energía', 'Esta página no existe.'],
+  } as Record<string, [string, string]>,
+  ui: {
+    skip: 'Saltar al contenido', home: 'Genera Energía, ir al inicio', menu: 'Menú', close: 'Cerrar', lang: 'Idioma',
+    nav: { '/servicios': 'Servicios', '/trabajos': 'Trabajos', '/nosotros': 'Nosotros', '/contacto': 'Contacto' } as Record<string, string>,
+    cta: 'Pide tu estudio', whatsapp: 'Escríbenos por WhatsApp', waText: 'Hola, os escribo desde la web. Me gustaría saber más sobre poner placas solares.',
+    clock: 'Hora del día en esta web', sun: 'Fuerza del sol',
+  },
+  hero: {
+    h1: ['Amanece.', 'Tu tejado ya trabaja.'],
+    sub: 'Placas solares, batería y cargador en la Marina Alta. Lo diseñamos, lo instalamos y lo legalizamos nosotros.',
+    cta: 'Pide tu estudio gratuito', cta2: 'Calcula tu ahorro', hint: 'Baja y pasa el día con nosotros',
+    beat: 'A media mañana, el sol ya deja en tu tejado más energía de la que gasta tu casa en todo el día.',
+    beat2: 'Nosotros la recogemos.',
+    alt: 'Placas solares instaladas por Genera en un tejado de Dénia, con el castillo, el puerto y el mar al fondo',
+  },
+  intro: {
+    big: 'Placas, batería y cargador no son tres compras. Son un solo sistema.',
+    p1: 'Por eso lo diseñamos con tu factura delante y lo monta el mismo equipo. Una sola persona al teléfono, desde la visita hasta el primer kilovatio.',
+    p2: 'Ya llevamos más de 800 instalaciones en la comarca.', // TODO: confirmar la cifra con Jorge
+    link: 'Cómo es cada pieza',
+  },
+  system: {
+    label: 'Una casa con el sistema completo',
+    steps: [
+      { t: '13:00', title: 'A mediodía sobra sol.', text: 'Las placas dan más de lo que gasta la casa. Lo que no usas no se pierde: se reparte.', tag: 'Placas' },
+      { t: '16:30', title: 'Primero, el coche.', text: 'El cargador aprovecha lo que sobra y llena el depósito con tu propio tejado.', tag: 'Cargador' },
+      { t: '18:45', title: 'Después, la batería.', text: 'Guarda el sol de la tarde para cuando llegas a casa y lo enciendes todo a la vez.', tag: 'Batería' },
+      { t: '22:30', title: 'De noche, sigue siendo tu sol.', text: 'La casa tira de la batería. La red se queda para cuando haga falta.', tag: 'Casa' },
+    ],
+    labels: { panels: 'Placas', inverter: 'Inversor', battery: 'Batería', charger: 'Cargador' },
+    meters: { sun: 'Placas', car: 'Coche', battery: 'Batería' },
+    again: 'Y mañana, otra vez.',
+    note: 'Ejemplo ilustrativo de un día despejado.',
+  },
+  calc: {
+    title: '¿Cuánto trabajaría tu tejado?',
+    lead: 'Mueve tu factura y mira el día de tu casa. Es una estimación: la cifra buena sale de tu factura y de tu tejado.',
+    bill: 'Pago de luz al mes', when: 'Gasto más luz', day: 'De día', night: 'Tarde y noche',
+    battery: 'Con batería', car: 'Con coche eléctrico',
+    result: 'De tu factura, cubrirías', months: 'al mes, aproximadamente', panels: 'placas', year: 'kWh al año', self: 'de tu energía, de tu tejado',
+    legend: { sun: 'Lo que da el sol', use: 'Lo que gasta tu casa', bat: 'Lo que pone la batería' },
+    chart: 'Un día despejado en tu casa', tableTitle: 'Ver los datos en una tabla', hour: 'Hora',
+    note: 'Cálculo orientativo con datos medios de la zona. No es un presupuesto.',
+    cta: 'Pedir el cálculo de verdad',
+    waText: (bill: number, panels: number, bat: boolean, car: boolean) => `Hola, he usado la calculadora de la web. Pago unos ${bill} € de luz al mes y me salen unas ${panels} placas${bat ? ', con batería' : ''}${car ? ' y con coche eléctrico' : ''}. ¿Podéis hacerme un estudio?`,
+  },
+  works: {
+    title: 'Un tejado de Xàbia, de la teja al primer kilovatio.',
+    steps: [
+      { title: 'El tejado, tal cual', text: 'Subimos, medimos y miramos la orientación y las sombras. Con eso y tu factura sale el diseño.' },
+      { title: 'La estructura', text: 'Los raíles se fijan al tejado siguiendo la teja. Es lo que no se ve y lo que más tiempo tiene que durar.' },
+      { title: 'Las placas', text: 'Se colocan una a una, desde el fondo hacia fuera. El tejado sigue siendo tu tejado.' },
+      { title: 'En marcha', text: 'Conectada, legalizada y produciendo. El papeleo también es cosa nuestra.' },
+    ],
+    alt: ['Tejado de teja antes de la instalación', 'Raíles de la estructura ya fijados sobre la teja', 'Primeras placas colocadas sobre la estructura', 'Instalación terminada, con todas las placas colocadas'],
+  },
+  gallery: {
+    title: 'Cada foto es un tejado nuestro.',
+    lead: 'Ni catálogo ni bancos de imágenes. Todo lo que ves en esta web lo hemos instalado nosotros.',
+    link: 'Ver todos los trabajos',
+  },
+  cta: { title: '¿Hablamos de tu tejado?', text: 'Cuéntanos cómo es tu casa y cuánto pagas de luz. El estudio no cuesta nada.', call: 'Llamar' },
+  footer: {
+    now: 'Ahora mismo en Dénia', up: (a: string, s: string) => `El sol está a ${a}° de altura. Se pone a las ${s}.`,
+    down: (r: string) => `El sol se ha puesto. Vuelve a salir a las ${r}.`, before: (r: string) => `Todavía es de noche. El sol sale a las ${r}.`,
+    rise: 'Sale', set: 'Se pone', line: 'Instalación de placas solares en la Marina Alta',
+    legal: { '/aviso-legal': 'Aviso legal', '/privacidad': 'Privacidad', '/cookies': 'Cookies' } as Record<string, string>,
+    firma: ['Diseño: Web y Punto', '¿Te gusta esta web?', 'Haz la tuya', 'con Web y Punto'],
+  },
+  services: {
+    h1: 'Tres piezas que se entienden entre ellas.',
+    lead: 'Puedes empezar por una o ponerlas todas. Las dimensionamos juntas para que ninguna trabaje de más ni de menos.',
+    exploded: {
+      title: 'Una placa por dentro',
+      parts: [
+        { n: 'Vidrio templado', d: 'Aguanta granizo, viento y salitre. Es lo único que toca la intemperie.' },
+        { n: 'Encapsulado', d: 'Una lámina transparente que sella las células y las protege de la humedad.' },
+        { n: 'Células de silicio', d: 'Aquí ocurre todo: la luz mueve electrones y eso ya es electricidad.' },
+        { n: 'Lámina trasera', d: 'Aísla por detrás y ayuda a que la placa no se caliente de más.' },
+        { n: 'Marco de aluminio', d: 'Lo mantiene todo unido y se ancla a la estructura del tejado.' },
+      ],
+    },
+    items: [
+      { id: 'placas', title: 'Placas solares', head: 'Tu tejado, convertido en una pequeña central.', text: 'Estudiamos el tejado, la orientación y tu factura para diseñar una instalación a tu medida. Desde el primer plano hasta dejarla legalizada y produciendo.', list: ['Estudio de tejado y consumo', 'Diseño y dimensionado', 'Montaje con nuestro equipo', 'Permisos y legalización'], img: 'terraza-piscina', alt: 'Placas solares sobre una cubierta plana, con piscina y mar al fondo' },
+      { id: 'bateria', title: 'Batería', head: 'El sol de mediodía, para cuando llegas a casa.', text: 'La energía que no usas durante el día se queda en casa en lugar de irse a la red. Elegimos la capacidad según lo que gastas por la tarde y por la noche, para que no pagues de más.', list: ['Capacidad según tu consumo', 'Para instalaciones nuevas o ya hechas', 'Menos dependencia de la red', 'Control desde el móvil'], img: 'bateria-garaje', alt: 'Batería e inversor instalados en un garaje' },
+      { id: 'cargador', title: 'Cargador para el coche', head: 'Llena el depósito con tu propio tejado.', text: 'Instalamos el punto de carga en tu garaje o parking y lo conectamos a tu instalación solar, para que el coche cargue con lo que sobra siempre que se pueda.', list: ['En garaje, parking o exterior', 'Carga con lo que sobra del sol', 'Integrado con placas y batería', 'Te informamos de las ayudas'], img: 'pergola-mar', alt: 'Placas solares sobre un garaje abierto con vistas al mar' },
+    ],
+    paper: {
+      title: 'Del papeleo te olvidas.',
+      text: 'Una instalación no termina cuando se atornilla la última placa. Termina cuando está dada de alta y compensando lo que te sobra.',
+      steps: [['Visita y estudio', 'Vemos el tejado y tu factura.'], ['Diseño y presupuesto cerrado', 'Sabes qué se pone, dónde y cuánto cuesta.'], ['Permisos', 'Tramitamos lo que pida tu ayuntamiento.'], ['Instalación', 'Montamos y dejamos la obra recogida.'], ['Legalización', 'Alta de la instalación y compensación de excedentes.'], ['Seguimiento', 'Te enseñamos a verlo en el móvil y seguimos ahí.']],
+    },
+    faqTitle: 'Lo que más nos preguntan',
+    faq: [ // TODO: validar respuestas con Jorge
+      ['¿Cuánto cuesta poner placas solares?', 'Depende de tu consumo, del tejado y de si añades batería o cargador. Después del estudio te damos un presupuesto cerrado.'],
+      ['¿En cuánto tiempo se amortiza?', 'Varía con tu consumo, la orientación y el precio de la luz. En el estudio calculamos el plazo de tu caso concreto.'],
+      ['¿Necesito batería?', 'No es obligatoria. La recomendamos si gastas mucho por la tarde y la noche. Si no, puedes empezar solo con placas y añadirla más adelante.'],
+      ['¿Qué pasa con la energía que no gasto?', 'Con la compensación de excedentes, lo que viertes a la red se descuenta de tu factura. Con batería, además, puedes guardarla.'],
+      ['¿Os encargáis de los permisos y las ayudas?', 'Sí. Gestionamos la legalización y te informamos de las ayudas que haya en cada momento.'],
+      ['¿Se puede en una comunidad de vecinos o en una nave?', 'Sí. Hacemos viviendas, empresas y comunidades. En comunidades, además, ayudamos a organizar el reparto de la energía.'],
+    ],
+  },
+  projects: {
+    h1: 'Tejados que ya trabajan.',
+    lead: 'Teja, cubierta plana, nave o jardín. Busca uno que se parezca al tuyo.',
+    filters: { all: 'Todos', teja: 'Teja', plana: 'Cubierta plana', otros: 'Nave, suelo y pérgola', equipos: 'Inversores y baterías' } as Record<string, string>,
+    before: 'El mismo tejado, antes y durante la obra', beforeText: 'Arrastra la línea del sol.', beforeA: 'Antes', beforeB: 'Con las primeras placas', open: 'Ampliar foto', prev: 'Anterior', next: 'Siguiente', of: 'de',
+    like: 'Quiero algo así', likeText: (c: string) => `Hola, he visto en vuestra web una instalación que me gusta («${c}»). Me gustaría algo parecido en mi casa.`,
+    items: {
+      'puerto-denia': 'Teja, con el puerto de Dénia al fondo', 'casa-blanca': 'Dos aguas de teja con vistas al mar', 'terraza-blanca': 'Cubierta plana con grava', 'piscina': 'Tejado de teja junto a la piscina',
+      'montgo': 'Dos tejados de teja con el Montgó al fondo', 'ladera-sol': 'Tres grupos de placas en la ladera', 'nave': 'Nave, a los dos lados del pasillo', 'palmera-denia': 'Teja, con toda la costa delante',
+      'villa-arcos': 'Una fila larga sobre la planta baja', 'terraza-piscina': 'Cubierta plana, frente al mar', 'teja-palmeral': 'Dos filas siguiendo la cumbrera', 'pergola-mar': 'Sobre el garaje, mirando al mar',
+      'valle': 'Teja vieja, placas nuevas', 'huerto': 'En el suelo, junto al seto', 'teja-negra': 'Placas negras sobre teja', 'ladera': 'Teja, a los pies de la montaña',
+      'pino-mar': 'Tres filas en un solo faldón', 'palmera-mar': 'Cubierta ligera entre palmeras', 'teja-mar': 'Un rincón de tejado, aprovechado', 'teja-chimenea': 'Faldón completo hasta la chimenea',
+      'teja-pinos': 'Dos orientaciones para todo el día', 'adosados': 'Pérgola en una fila de adosados', 'teja-patio': 'Entre muros, sin que se vea desde fuera', 'teja-cielo': 'Teja antigua, con vistas al monte', 'reflejo': 'Cubierta plana, a primera hora',
+      'bateria-garaje': 'Batería e inversor en el garaje', 'cuarto-tecnico': 'Dos inversores y batería', 'inversores-dobles': 'Dos inversores en paralelo', 'bateria-armario': 'Inversor y batería en un armario', 'baterias-dobles': 'Dos baterías en vertical', 'inversor': 'Inversor y protecciones', 'baterias-pared': 'Baterías en soporte de pared',
+    } as Record<string, string>,
+  },
+  about: {
+    h1: 'Más de 800 tejados después, seguimos subiendo a verlos.',
+    lead: 'Genera es una empresa de la Marina Alta que solo hace una cosa: que las casas de aquí funcionen con el sol de aquí.',
+    morph: [
+      { title: 'Cada punto, una instalación.', text: 'Son más de 800. Si las pusieras juntas, saldría un campo solar entero.' },
+      { title: 'Todas cerca de casa.', text: 'De Pego a Calp. Conocemos las tejas, los vientos y las sombras de cada pueblo.' },
+      { title: 'Y todas con la misma firma.', text: 'La nuestra. Por eso el teléfono sigue siendo el mismo después de cobrar.' },
+    ],
+    note: 'Representación artística: los puntos no marcan direcciones reales.',
+    jorge: {
+      name: 'Jorge', role: 'Fundador de Genera Energía',
+      quote: 'Una instalación solar no se vende: se diseña para cada casa y se cuida durante años.', // TODO: cita de ejemplo, validar con Jorge
+      text: 'Jorge visita los tejados, revisa los diseños y responde cuando algo no está claro. Si le escribes, te contesta él.', // TODO: validar
+      cta: 'Escribir a Jorge', waText: 'Hola, Jorge. Te escribo desde la web de Genera.',
+    },
+    values: { title: 'Lo que puedes esperar', items: [
+      ['Presupuesto cerrado', 'El precio que firmas es el que pagas.'],
+      ['Ni de más ni de menos', 'Partimos de tu consumo. Si con seis placas basta, no te ponemos diez.'],
+      ['Obra limpia', 'El tejado queda como estaba, pero trabajando.'],
+      ['Alguien al otro lado', 'Una persona de referencia, antes y después de instalar.'],
+    ] },
+  },
+  contact: {
+    h1: 'Cuéntanos tu tejado.',
+    lead: 'Rellena la frase y te la dejamos lista para enviar por WhatsApp.',
+    s: {
+      hi: 'Hola, soy', name: 'tu nombre', have: 'y quiero instalar en', type: ['mi casa', 'mi empresa', 'mi comunidad de vecinos'],
+      in: 'en', town: 'tu pueblo', pay: 'Pago unos', eur: '€ de luz al mes', want: 'y quiero', opts: ['las placas', 'la batería', 'el cargador'], and: 'y', all: 'todo el sistema', unsure: 'que me aconsejéis',
+    },
+    send: 'Enviar por WhatsApp', mail: 'Prefiero el correo', needName: 'Dinos al menos tu nombre.', subject: 'Estudio solar desde la web',
+    privacy: ['Al enviar aceptas la', 'política de privacidad', 'No guardamos nada en esta web.'],
+    direct: 'O directamente', phone: 'Teléfono', email: 'Correo', wa: 'WhatsApp',
+    help: { title: 'Si lo tienes a mano, mejor', items: [['Una factura de la luz', 'Para ver tu consumo real y la potencia contratada.'], ['Una foto del tejado', 'Desde la calle ya nos sirve.'], ['La dirección', 'Para mirar la orientación y las sombras.']] },
+    zone: { title: 'Toda la Marina Alta', text: 'Toca tu pueblo y lo ponemos en el mensaje. Si estás cerca, pregúntanos igual.' },
+  },
+  notFound: { h1: 'Aquí no da el sol.', text: 'Esta página no existe o ha cambiado de sitio.', cta: 'Volver al inicio' },
+};
+export type Content = typeof es;

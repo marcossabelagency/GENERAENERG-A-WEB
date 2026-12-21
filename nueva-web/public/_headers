@@ -1,0 +1,25 @@
+# Genera Energía · demo privada en Netlify.
+#
+# X-Robots-Tag: no se indexa. Quitarlo SOLO cuando el dueño de la agencia dé el visto bueno para publicar
+# en el dominio definitivo (junto con indexable en src/lib/site.ts).
+#
+# Content-Security-Policy = lista blanca de lo que la web puede cargar: todo sale de la propia web. Si se añade un mapa,
+# un vídeo o analítica, hay que añadir su dirección aquí. 'huellas-scripts' la rellena sola scripts/prerender.mjs.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'huellas-scripts'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Robots-Tag: noindex, nofollow
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fotos/*
+  Cache-Control: public, max-age=604800
+
+/marca/*
+  Cache-Control: public, max-age=604800

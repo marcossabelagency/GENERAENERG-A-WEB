@@ -1,0 +1,125 @@
+/**
+ * prerender.mjs — genera cada página de la web ya escrita .
+ *
+ * Lo lanza `npm run build` después de compilar. Para cada página y cada idioma escribe un HTML con
+ * todo el texto dentro, su título, descripción, dirección canónica, pareja en el otro idioma y datos
+ * para Google. Así Google y los buscadores de IA (que casi nunca ejecutan JavaScript) leen la web entera.
+ * En el navegador la web funciona igual que antes: React "despierta" la página sin volver a pintarla.
+ *
+ * Además escribe:
+ *   · sitemap.xml   mapa de la web con todas las páginas en los dos idiomas
+ *   · robots.txt    cerrado mientras sea demo (INDEXABLE = false en src/lib/site.ts)
+ *   · _redirects    para Netlify: cada dirección limpia (/servicios) sirve su archivo (servicios.html)
+ *   · 404.html      página de "no existe"
+ *   · _headers      pone en la lista blanca (CSP) la huella de los scripts sueltos de index.html
+ */
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+// React en modo producción al generar (más rápido y sin avisos de desarrollo)
+process.env.NODE_ENV ??= 'production';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+const SSR = path.join(ROOT, '.ssr');
+
+const { render, allPageIds, pathFor, SITE } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href);
+
+const SITE_URL = SITE.url, INDEXABLE = SITE.indexable;
+
+const template = await readFile(path.join(DIST, 'index.html'), 'utf8');
+if (!template.includes('<!--seo:start-->') || !template.includes('<div id="root"></div>')) {
+  throw new Error('[prerender] dist/index.html no tiene las marcas <!--seo:start--> / <div id="root">');
+}
+
+/** Dirección → archivo: / → index.html · /servicios → servicios.html · /en → en.html */
+const fileFor = (urlPath) => (urlPath === '/' ? 'index.html' : `${urlPath.slice(1)}.html`);
+
+function page(html, head, lang, urlPath) {
+  return template
+    .replace('<html lang="es" data-tone="night">', `<html lang="${lang}" data-tone="${urlPath === '/' || urlPath === '/en' ? 'night' : 'day'}">`)
+    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => head)
+    .replace('<div id="root"></div>', () => `<div id="root" data-page="${urlPath}">${html}</div>`);
+}
+
+const ids = allPageIds();
+const urls = [];
+for (const id of ids) {
+  for (const lang of ['es', 'en']) {
+    const urlPath = pathFor(id, lang);
+    const { html, head } = await render(urlPath);
+    if (html.length < 500) throw new Error(`[prerender] ${urlPath} ha salido casi vacía`);
+    const file = path.join(DIST, fileFor(urlPath));
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, page(html, head, lang, urlPath));
+    urls.push(urlPath);
+  }
+}
+
+// 404: sin indexar
+{
+  const { html, head } = await render('/404');
+  await writeFile(path.join(DIST, '404.html'), page(html, head, 'es', '/404'));
+}
+
+// Mapa de la web, con la pareja de cada página en el otro idioma
+const abs = (p) => SITE_URL + p;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${ids
+  .flatMap((id) =>
+    ['es', 'en'].map(
+      (lang) => `  <url>
+    <loc>${abs(pathFor(id, lang))}</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="${abs(pathFor(id, 'es'))}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${abs(pathFor(id, 'en'))}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(pathFor(id, 'es'))}" />
+  </url>`,
+    ),
+  )
+  .join('\n')}
+</urlset>
+`;
+await writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
+
+// robots.txt: la puerta de entrada para Google y los buscadores de IA
+const robots = INDEXABLE
+  ? `# Genera Energía · web publicada
+# Bienvenidos Google y los buscadores de IA (ChatGPT, Claude, Perplexity, Gemini…): queremos aparecer en sus respuestas.
+User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`
+  : `# Genera Energía · DEMO PRIVADA: no se indexa hasta publicar en el dominio definitivo.
+User-agent: *
+Disallow: /
+`;
+await writeFile(path.join(DIST, 'robots.txt'), robots);
+
+// Netlify: cada dirección limpia sirve su archivo; lo que no existe, la 404
+const redirects = [
+  '# Generado por scripts/prerender.mjs: no editar a mano.',
+  ...urls.filter((u) => u !== '/').map((u) => `${u}  /${fileFor(u)}  200`),
+  '/*  /404.html  404',
+  '',
+].join('\n');
+await writeFile(path.join(DIST, '_redirects'), redirects);
+
+// Seguridad (2026-12-21): la lista blanca (CSP) de _headers solo deja ejecutar los scripts sueltos de index.html
+// cuya huella lleva. Se calcula aquí, sobre el HTML ya compilado, para que nunca se desincronice.
+{
+  const headersFile = path.join(DIST, '_headers');
+  const headers = await readFile(headersFile, 'utf8');
+  const cspLine = /^(\s*Content-Security-Policy:.*?)'huellas-scripts'/m;
+  if (!cspLine.test(headers)) throw new Error("[prerender] public/_headers no tiene 'huellas-scripts' en la lista blanca");
+  const hashes = [...template.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(([, attrs, code]) => !/\ssrc\s*=/.test(attrs) && !/type\s*=\s*["']?application\/(ld\+)?json/i.test(attrs) && code.trim())
+    .map(([, , code]) => `'sha256-${createHash('sha256').update(code, 'utf8').digest('base64')}'`);
+  await writeFile(headersFile, headers.replace(cspLine, (_, before) => before + hashes.join(' ')));
+}
+
+await rm(SSR, { recursive: true, force: true });
+console.log(`[prerender] ${urls.length} páginas (${ids.length} × ES/EN) + sitemap.xml, robots.txt (${INDEXABLE ? 'abierto' : 'cerrado, demo'}), _redirects y 404.html`);

@@ -1,0 +1,64 @@
+GENERA ENERGÍA · WEB V1 (rediseño «Un día de sol») · 21/12/2026
+================================================================
+CLIENTE (enlaces y Trello): Genera Energía
+RONDAS: 0 de 2
+
+QUÉ ES
+  Rediseño completo, hecho desde cero. La web anterior está en la rama main.
+  La idea: toda la web pasa bajo un mismo cielo. Al bajar, avanza la hora: amanece, llega el
+  mediodía, anochece y vuelve a amanecer. Al cambiar de página, el cielo viaja a otra hora.
+
+QUÉ HAY (todo en español e inglés)
+  Inicio ........ Amanecer sobre un tejado real de Dénia, casa 3D que pasa el día, calculadora,
+                  una obra en 4 fotos y campo de fotos.
+  Servicios ..... Placa por dentro, placas / batería / cargador, papeleo, preguntas.
+  Trabajos ...... 32 fotos reales con filtros, visor y comparador antes / durante.
+  Nosotros ...... 820 placas que forman un campo, el mapa de la Marina Alta y el logo.
+  Contacto ...... Frase con huecos que prepara el WhatsApp o el correo. Mapa de pueblos.
+  Aparte ........ Aviso legal, Privacidad, Cookies y página 404.
+
+CÓMO VERLA EN ESTE ORDENADOR
+  En esta carpeta:  npm run build   y después   npm run servir   ->  http://localhost:5530
+
+ARCHIVO ÚNICO
+  preview/GENERA-WEB-V1.html: toda la web en un archivo, se abre con doble clic. Se rehace con
+  «npm run html».
+
+IDIOMAS
+  Cada texto está dos veces: src/content/es.ts y src/content/en.ts. Si cambias uno, cambia el otro.
+
+DÓNDE CAMBIAR COSAS
+  Teléfono, correo, WhatsApp, dominio ... src/lib/site.ts
+  Textos en español / inglés ............ src/content/es.ts  y  src/content/en.ts
+  Datos de la calculadora ............... src/lib/calculo.ts (arriba, en SUPUESTOS)
+  Textos legales ........................ src/content/legal.json (cookies: src/pages/Legal.tsx)
+  Fotos nuevas .......................... añadirlas en scripts/fotos.mjs y lanzar «npm run fotos»
+  Pueblos del mapa ...................... src/lib/comarca.ts
+
+PENDIENTE (antes de publicar)
+  · CALCULADORA: confirmar si se queda. Para quitarla: borrar <Dawn /> y <Calculator /> en
+    src/pages/Home.tsx y el botón «Calcula tu ahorro» en src/components/Hero.tsx.
+  · CALCULADORA: Jorge tiene que validar los supuestos: 1.550 kWh por kWp al año, placas de 450 W,
+    0,20 euros/kWh, 0,06 euros por excedente, 12 euros fijos al mes, coche de 12.000 km al año.
+  · Confirmar con Jorge:
+      - «Más de 800 instalaciones».
+      - La frase grande de Nosotros y el texto que habla de él (son de ejemplo).
+      - Las respuestas de las preguntas frecuentes.
+      - «Estudio gratuito», «presupuesto cerrado», «el precio que firmas es el que pagas».
+      - Que el papeleo y los permisos van incluidos.
+      - Que todas las fotos son instalaciones suyas (la web lo afirma) y puede publicarlas.
+      - Que la obra de las 4 fotos es de Xàbia.
+      - Dónde está la nave: por la foto podría no ser de la Marina Alta.
+      - Que el 616 28 39 92 tiene WhatsApp.
+  · La portada dice «más energía de la que gasta tu casa en todo el día» a media mañana: depende de
+    la casa. Validar o suavizar.
+  · Legales: completar lo que va entre corchetes y revisarlo con un profesional.
+  · No hay reseñas: añadir solo reales, si Jorge las pasa.
+  · Las letras gigantes del pie están redibujadas a partir del logo en PNG. Pedir el original vectorial.
+  · Firma de Web y Punto en el pie: sin enlace hasta que la agencia tenga dominio.
+  · Al publicar (SOLO con el visto bueno de Web y Punto): cambiar el dominio y poner indexable: true en
+    src/lib/site.ts, y quitar X-Robots-Tag en public/_headers.
+  · Mapa y puntos de Nosotros: son un dibujo, no direcciones reales (la web lo avisa).
+
+CÓMO RETOMAR
+  Abre la carpeta con Claude Code y pide «sigue desde la V1».
