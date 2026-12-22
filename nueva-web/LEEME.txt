@@ -2,8 +2,8 @@ GENERA ENERGÍA · WEB V1 (rediseño «Un día de sol») · 22/12/2026
 ================================================================
 CLIENTE (enlaces y Trello): Genera Energía
 RONDAS: 0 de 2
-ESTADO: repasada y lista para enseñar a Jorge (22/12). Está en la rama local pulido-final. NO está subida:
-  la demo de Netlify sigue con la versión del 21/12 hasta que Web y Punto dé el visto bueno.
+ESTADO: repasada y subida a la demo el 22/12 (generaenergia-v-1.netlify.app), con el visto bueno de Web y Punto.
+  Sigue siendo una demo: Google no la ve y no está en el dominio de Jorge.
 WEB OFICIAL de Genera Energía desde el 22/12/2026. Todos los cambios se hacen en esta carpeta.
 
 QUÉ ES
