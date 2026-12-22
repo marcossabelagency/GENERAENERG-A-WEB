@@ -116,3 +116,6 @@ main, .foot { overflow-x: clip; }
 /* mosaico: el alto de cada fila sale del ancho de columna, así ninguna foto se aplasta con ningún filtro */
 .mos { --cols: 4; --w: calc((min(100vw, 1640px) - 2 * var(--pad) - (var(--cols) - 1) * var(--g)) / var(--cols)); grid-auto-rows: calc(var(--w) * .75); } .mos li, .mos .is-2 { aspect-ratio: auto; } .mos .is-2 { grid-area: span 2 / span 2; }
 @media (max-width: 760px) { .mos { --cols: 2; } }
+/* derechos (privacidad): misma tabla que los datos del titular */
+.leg section > div > div { display: grid; grid-template-columns: 13em 1fr; gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid var(--line); } .leg section > div { margin-bottom: 18px; } .leg section > div b { font-weight: 580; }
+@media (max-width: 760px) { .leg section > div > div { grid-template-columns: 1fr; } }
