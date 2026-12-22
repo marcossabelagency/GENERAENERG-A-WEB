@@ -77,16 +77,16 @@ export function Calculator() {
       <div className="calc-top">
         <Rise className="calc-in">
           <p className="lead">{t.lead}</p>
-          <label className="rng" style={{ '--v': pct } as CSSProperties}><span>{t.bill}<output>{casa.bill} €</output></span><input type="range" min={40} max={400} step={5} value={casa.bill} onChange={(e) => set((s) => ({ ...s, bill: +e.target.value }))} /></label>
+          <label className="rng" style={{ '--v': pct } as CSSProperties}><span>{t.bill}<output>{lang === 'es' ? `${casa.bill} €` : `€${casa.bill}`}</output></span><input type="range" min={40} max={400} step={5} value={casa.bill} onChange={(e) => set((s) => ({ ...s, bill: +e.target.value }))} /></label>
           <fieldset className="seg"><legend>{t.when}</legend>{[false, true].map((n) => <label key={String(n)}><input type="radio" name="cuando" checked={casa.night === n} onChange={() => set((s) => ({ ...s, night: n }))} /><span>{n ? t.night : t.day}</span></label>)}</fieldset>
           <div className="sws"><Sw k="battery" label={t.battery} /><Sw k="car" label={t.car} /></div>
         </Rise>
         <Rise className="calc-out" d={120}>
           <div className="tray-b"><div className="tray" aria-hidden="true" style={{ '--n': Math.ceil(Math.sqrt(r.panels * 1.5)) } as CSSProperties}>{Array.from({ length: 60 }, (_, i) => i < r.panels && <i key={i} style={{ '--i': i % 12 } as CSSProperties} />)}</div></div>
           <div><p className="calc-l">{t.result}</p>
-          <p className="calc-n"><span ref={save}>{r.saving}</span> €</p>
+          <p className="calc-n">{lang === 'en' && '€'}<span ref={save}>{r.saving}</span>{lang === 'es' && <small> €</small>}</p>
           <p className="calc-l2">{t.months}</p></div>
-          <ul className="calc-f"><li><b ref={pan}>{r.panels}</b> {t.panels}</li><li><b ref={kwh}>{fmt.current(r.year)}</b> {t.year}</li><li><b><span ref={selfE}>{r.self}</span> %</b> {t.self}</li></ul>
+          <ul className="calc-f"><li><b ref={pan}>{r.panels}</b> {t.panels}</li><li><b ref={kwh}>{fmt.current(r.year)}</b> {t.year}</li><li><b><span ref={selfE}>{r.self}</span>{c.ui.pct}</b> {t.self}</li></ul>
         </Rise>
       </div>
       <figure className="chart">

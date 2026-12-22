@@ -88,6 +88,9 @@ export function useProgress(ref: RefObject<HTMLElement | null>, cb: (p: number, 
   }, []);
 }
 
+/** Pantalla estrecha o en vertical: la composición de una sola columna (misma condición que en los estilos). */
+export const vertical = () => view.w < 640 || view.w / view.h <= 0.9;
+
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export const range = (v: number, a: number, b: number) => clamp((v - a) / (b - a));

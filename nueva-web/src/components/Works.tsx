@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useContent } from '../content';
 import { useHours } from '../lib/day';
-import { range, smooth, useProgress } from '../lib/scroll';
+import { range, smooth, useProgress, vertical } from '../lib/scroll';
 import { Foto, Words } from './ui';
 
 /** Una obra real: cuatro fotos del mismo tejado y una línea de sol que va dejando la siguiente fase a su paso. */
@@ -19,7 +19,8 @@ export function Works() {
     });
     beam.current!.style.opacity = line < 0 ? '0' : String(Math.min(1, line / 8, (100 + SLOPE - line) / 8));
     if (line >= 0) beam.current!.querySelectorAll('line').forEach((l) => { l.setAttribute('x1', String(line)); l.setAttribute('x2', String(line - SLOPE)); });
-    [...steps.current!.children].forEach((e, i) => { const on = smooth(f, i - 0.62, i - 0.3) * (i === 3 ? 1 : 1 - smooth(f, i + 0.32, i + 0.6)), s = (e as HTMLElement).style; s.setProperty('--on', on.toFixed(3)); s.setProperty('--f', range(f, i - 0.4, i + 0.6).toFixed(3)); });
+    const uno = vertical(); // en el teléfono los pasos comparten sitio: uno se va del todo antes de que entre el otro
+    [...steps.current!.children].forEach((e, i) => { const on = uno ? smooth(f, i - 0.5, i - 0.28) * (i === 3 ? 1 : 1 - smooth(f, i + 0.28, i + 0.5)) : smooth(f, i - 0.62, i - 0.3) * (i === 3 ? 1 : 1 - smooth(f, i + 0.32, i + 0.6)), s = (e as HTMLElement).style; s.setProperty('--on', on.toFixed(3)); s.setProperty('--f', range(f, i - 0.4, i + 0.6).toFixed(3)); });
   });
   return (
     <section ref={ref} className="ob-s">

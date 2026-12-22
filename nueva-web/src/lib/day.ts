@@ -65,7 +65,7 @@ export function startDay() {
     if (!day.horizonOwner) day.horizon += (1 - day.horizon) * (1 - Math.exp(-dt * 5));
     const h = ((day.hour % 24) + 24) % 24;
     const tone = h > 7.9 && h < 19.15 ? 'day' : 'night';
-    if (document.documentElement.dataset.tone !== tone) document.documentElement.dataset.tone = tone;
+    if (document.documentElement.dataset.tone !== tone) { document.documentElement.dataset.tone = tone; document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tone === 'day' ? '#a5d2bd' : '#04150f'); }
   });
 }
 

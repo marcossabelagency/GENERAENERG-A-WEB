@@ -16,7 +16,7 @@ export default function Legal() {
   const d = id === '/cookies' ? COOKIES[lang] : (legal as unknown as Record<string, typeof COOKIES>)[id]?.[lang];
   if (!d) return null;
   return (
-    <section ref={ref} className="wrap leg"><h1 className="d1">{d.h1}</h1><p className="lead">{d.lead}</p>
+    <section ref={ref} className="wrap leg"><h1 className="d1">{d.h1}</h1><p className="lead">{d.lead}</p><p className="leg-f">{c.footer.updated}</p>
       <div className="leg-g"><nav aria-label={c.footer.legal[id]}>{Object.entries(c.footer.legal).map(([k, n]) => <Link key={k} to={k} aria-current={k === id ? 'page' : undefined}>{n}</Link>)}</nav><article dangerouslySetInnerHTML={{ __html: d.html }} /></div>
     </section>
   );

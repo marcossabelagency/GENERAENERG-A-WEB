@@ -1,8 +1,9 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { useContent } from '../content';
 import { useHours } from '../lib/day';
-import { ease, mix, pointer, range, smooth, useProgress, view } from '../lib/scroll';
-import { Arrow, Foto, Link, Rise, Words } from '../components/ui';
+import { ease, mix, pointer, range, smooth, useProgress, vertical, view } from '../lib/scroll';
+import { pide } from '../lib/pedido';
+import { Arrow, Btn, Foto, Link, Rise, Words } from '../components/ui';
 
 /** Portada de servicios: una placa que se abre en sus cinco capas al bajar. */
 function Exploded() {
@@ -10,11 +11,13 @@ function Exploded() {
   const ref = useRef<HTMLElement>(null), head = useRef<HTMLDivElement>(null), pan = useRef<HTMLDivElement>(null), list = useRef<HTMLOListElement>(null), sub = useRef<HTMLParagraphElement>(null);
   useHours(ref, 0, 0, [[0, 9.6], [0.3, 10.4], [1, 13]]);
   useProgress(ref, (p) => {
-    const open = ease(range(p, 0.12, 0.34)) * (1 - ease(range(p, 0.9, 1))), tall = view.w < 900, f = range(p, 0.3, 0.9) * 5, out = smooth(p, 0.07, 0.2);
+    const open = ease(range(p, 0.12, 0.34)) * (1 - ease(range(p, 0.9, 1))), tall = vertical(), f = range(p, 0.3, 0.9) * 5, out = smooth(p, 0.07, 0.2);
     head.current!.style.opacity = String(1 - out); head.current!.style.transform = `translate3d(0,${-out * 14}vh,0)`; head.current!.style.visibility = out > 0.99 ? 'hidden' : 'visible';
     sub.current!.style.opacity = String(smooth(p, 0.22, 0.3) * (1 - smooth(p, 0.95, 1)));
     const el = pan.current!;
-    el.style.transform = `translate3d(${tall ? 0 : mix(5, 0, open)}%,${tall ? mix(27, 4, open) : 0}%,0) rotateX(${mix(50, 62, open) + pointer.sy * 4}deg) rotateZ(${mix(-26, -42, smooth(p, 0.1, 0.9)) + pointer.sx * 7}deg)`;
+    // en vertical la placa empieza justo debajo del texto, mida lo que mida (idioma, teléfono pequeño…)
+    const alto = el.offsetHeight, baja = tall ? Math.max(0.27 * alto, head.current!.offsetHeight + alto * 0.44 - view.h * 0.44) : 0;
+    el.style.transform = `translate3d(${tall ? 0 : mix(5, 0, open)}%,${tall ? mix(baja, (view.h < 700 ? -0.07 : 0.04) * alto, open).toFixed(1) : 0}px,0) rotateX(${mix(50, 62, open) + pointer.sy * 4}deg) rotateZ(${mix(-26, -42, smooth(p, 0.1, 0.9)) + pointer.sx * 7}deg)`;
     [...el.children].forEach((e, i) => {
       const on = open > 0.6 ? smooth(1 - Math.abs(f - 0.5 - i), 0.35, 0.65) : 1, s = (e as HTMLElement).style;
       s.transform = `translateZ(calc(${((2 - i) * open * 13).toFixed(2)}vmin + ${(2 - i) * 2}px)) translate(${((on - 1) * 0).toFixed(1)}%)`; s.setProperty('--on', mix(1, on, smooth(open, 0.6, 1)).toFixed(3));
@@ -61,16 +64,30 @@ function Items() {
   );
 }
 
+/** Las tres piezas juntas y para quién: cada enlace deja la frase de Contacto ya empezada. */
+function Who() {
+  const t = useContent().services;
+  const ref = useRef<HTMLElement>(null);
+  useHours(ref, 16.8, 17.4);
+  return (
+    <section ref={ref} className="wrap who">
+      <div className="who-a"><Words text={t.all.title} className="d2" /><Rise><p className="lead">{t.all.text}</p><Btn to="/contacto" onClick={() => pide({ opt: [true, true, true] })}>{t.all.cta}</Btn></Rise></div>
+      <Words text={t.who.title} className="d2 who-h" />
+      <ul className="who-l">{t.who.items.map(([h, d, a], i) => <li key={h}><Rise d={i * 90}><h3 className="d3">{h}</h3><p>{d}</p><Link className="tlink" to="/contacto" onClick={() => pide({ type: i })}>{a}<Arrow /></Link></Rise></li>)}</ul>
+    </section>
+  );
+}
+
 /** El papeleo: seis hojas que salen volando una a una. */
 function Paper() {
   const t = useContent().services.paper;
   const ref = useRef<HTMLElement>(null), pile = useRef<HTMLOListElement>(null), end = useRef<HTMLDivElement>(null);
-  useHours(ref, 16.8, 18.2);
+  useHours(ref, 17.4, 18.2);
   useProgress(ref, (p) => {
     const n = t.steps.length, f = range(p, 0.06, 0.96) * n;
     [...pile.current!.children].forEach((e, i) => {
       const k = i < n - 1 ? range(f, i + 0.45, i + 1.15) : 0, q = k * k * (3 - 2 * k), depth = Math.max(0, i - Math.max(0, f - 0.6)), s = (e as HTMLElement).style, side = i % 2 ? 0.9 : 1.1;
-      s.transform = `translate3d(${(q * side * 58).toFixed(2)}vw,${(depth * 13 - q * (view.w < 900 ? -30 : i % 2 ? 260 : 90)).toFixed(2)}px,${(-depth * 46 + q * 320).toFixed(1)}px) rotate(${(((i * 37) % 7) - 3) * 0.7 * Math.min(1, depth) + q * side * 38}deg) rotateY(${q * side * -58}deg) rotateX(${q * 26}deg)`;
+      s.transform = `translate3d(${(q * side * 58).toFixed(2)}vw,${(depth * 13 - q * (vertical() ? -30 : i % 2 ? 260 : 90)).toFixed(2)}px,${(-depth * 46 + q * 320).toFixed(1)}px) rotate(${(((i * 37) % 7) - 3) * 0.7 * Math.min(1, depth) + q * side * 38}deg) rotateY(${q * side * -58}deg) rotateX(${q * 26}deg)`;
       s.opacity = String(1 - smooth(k, 0.72, 1)); s.visibility = k >= 1 ? 'hidden' : 'visible'; s.setProperty('--st', smooth(f, i + 0.12, i + 0.34).toFixed(3)); s.setProperty('--sh', String(Math.min(1, depth)));
     });
     end.current!.style.transform = `translate3d(0,${(p - 0.5) * -26}px,0)`;
@@ -94,4 +111,4 @@ function Faq() {
     </section>
   );
 }
-export default function Services() { return <><Exploded /><Items /><Paper /><Faq /></>; }
+export default function Services() { return <><Exploded /><Items /><Who /><Paper /><Faq /></>; }

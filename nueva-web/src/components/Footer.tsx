@@ -59,7 +59,7 @@ export function Footer() {
         <path d={RAYO} fill="url(#ray)" className="wm-r" />
       </svg>
       <div className="wrap foot-legal">
-        <span>© {new Date().getFullYear()} Genera Energía · {t.footer.line}</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Genera Energía · {t.footer.line}</span>
         <span className="foot-links">{Object.entries(t.footer.legal).map(([to, l]) => <Link key={to} to={to}>{l}</Link>)}</span>
         {/* Firma de Web y Punto (cláusula del contrato). TODO: convertir en enlace cuando la agencia tenga dominio */}
         <div className="wyp-firma"><span className="wyp-firma__in"><span className="wyp-firma__bola" aria-hidden="true" /><span className="wyp-firma__reposo">{t.footer.firma[0]}</span><span className="wyp-firma__abierto">{t.footer.firma[1]} <em>{t.footer.firma[2]}</em> {t.footer.firma[3]}</span></span></div>

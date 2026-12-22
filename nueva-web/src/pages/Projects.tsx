@@ -66,7 +66,7 @@ export default function Projects() {
     <>
       <div ref={ref} className="wrap prj">
         <Words as="h1" text={t.h1} className="d1" /><p className="lead">{t.lead}</p>
-        <div className="flt" role="group">{Object.entries(t.filters).map(([k, n]) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{kind === k && <motion.i layoutId="flt" transition={spring} />}<span>{n}</span><small>{k === 'all' ? ITEMS.length : ITEMS.filter((i) => i[1] === k).length}</small></button>)}</div>
+        <div className="flt" role="group">{Object.entries(t.filters).map(([k, n]) => <button key={k} type="button" aria-pressed={kind === k} onClick={(e) => { setKind(k); const b = e.currentTarget, f = b.parentElement!; f.scrollTo({ left: b.offsetLeft - (f.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }}>{kind === k && <motion.i layoutId="flt" transition={spring} />}<span>{n}</span><small>{k === 'all' ? ITEMS.length : ITEMS.filter((i) => i[1] === k).length}</small></button>)}</div>
         <ul className="mos">
           <AnimatePresence mode="popLayout" initial={false}>
             {list.map(([f, , big]) => (

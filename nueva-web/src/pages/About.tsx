@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useContent } from '../content';
 import { BORDE01, COSTA01, dentro, enMapa, MAPA, PUEBLOS } from '../lib/comarca';
 import { day, useHours } from '../lib/day';
-import { clamp, mix, onFrame, pointer, range, smooth, useProgress } from '../lib/scroll';
+import { clamp, mix, onFrame, pointer, range, smooth, useProgress, vertical } from '../lib/scroll';
 import { recurso } from '../lib/recurso';
 import { waLink } from '../lib/site';
 import { Btn, Foto, Rise, Words } from '../components/ui';
@@ -63,8 +63,9 @@ function Morph() {
     const off = onFrame((time) => {
       if (!st.current.vis) return;
       const w = el.clientWidth, h = el.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2); if (w !== W || h !== H) { W = w; H = h; el.width = w * dpr; el.height = h * dpr; } g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-      const p = st.current.p, tall = w < 900, m1 = range(p, 0.33, 0.5), m2 = L ? range(p, 0.63, 0.82) : 0, flat = smooth(m1, 0.2, 1), hr = ((day.hour % 24) + 24) % 24, night = smooth(hr, 18.9, 20.6);
-      const F = Math.min(h, w * (tall ? 1.15 : 0.62)) * 1.32 * (tall ? mix(1, mix(0.74, 1, smooth(m2)), flat) : 1), cx = w * mix(0.5, tall ? 0.5 : 0.69, flat), cy = h * mix(tall ? 0.53 : 0.5, tall ? 0.38 : 0.5, flat);
+      const p = st.current.p, tall = vertical(), m1 = range(p, 0.33, 0.5), m2 = L ? range(p, 0.63, 0.82) : 0, flat = smooth(m1, 0.2, 1), hr = ((day.hour % 24) + 24) % 24, night = smooth(hr, 18.9, 20.6);
+      const F0 = Math.min(h, w * (tall ? 1.15 : 0.62)) * 1.32, KM = Math.min(1, (w * 0.585) / ((MH0 / 10) * F0 * MAPA)); // en ordenador el mapa cabe entero entre el texto y el borde
+      const F = F0 * mix(1, mix(tall ? 0.74 : KM, 1, smooth(m2)), flat), cx = w * mix(0.5, tall ? 0.5 : mix(0.975 - Math.min(0.585, ((MH0 / 10) * F0 * KM * MAPA) / w) / 2, 0.69, smooth(m2)), flat), cy = mix(Math.min(0.72 * h, Math.max(h * (tall ? 0.53 : 0.5), (head.current?.offsetHeight ?? 0) + 2)), h * (tall ? 0.38 : 0.5), flat); // el campo empieza debajo del texto
       const born = smooth(p, 0, 0.001) || 1, fwd = p * 3.2 * (1 - m1);
       // mapa: tierra y costa debajo de las placas
       const mp = smooth(m1, 0.65, 1) * (1 - smooth(m2, 0, 0.25)); const MH = (MH0 / 10) * F, MW = MH * MAPA, mx = (v: number) => cx + (v - 0.5) * MW, my = (v: number) => cy + (v - 0.5) * MH;
@@ -89,7 +90,7 @@ function Morph() {
         g.fillStyle = `rgb(${cc(0)},${cc(1)},${cc(2)})`; g.beginPath(); g.moveTo(Q[0], Q[1]); g.lineTo(Q[2], Q[3]); g.lineTo(Q[4], Q[5]); g.lineTo(Q[6], Q[7]); g.closePath(); g.fill();
         if (a < 0.95) { g.strokeStyle = `rgba(240,248,232,${(0.8 * (1 - a) * (1 - fog)).toFixed(2)})`; g.stroke(); if (pz < 11) { g.strokeStyle = `rgba(190,215,235,${(0.32 * (1 - a)).toFixed(2)})`; g.beginPath(); g.moveTo((Q[0] + Q[2]) / 2, (Q[1] + Q[3]) / 2); g.lineTo((Q[4] + Q[6]) / 2, (Q[5] + Q[7]) / 2); g.moveTo((Q[0] + Q[6]) / 2, (Q[1] + Q[7]) / 2); g.lineTo((Q[2] + Q[4]) / 2, (Q[3] + Q[5]) / 2); g.stroke(); } }
       }
-      if (mp > 0.3) { g.globalAlpha = (mp - 0.3) / 0.7 * born; g.font = `600 ${tall ? 12 : 15}px "Mona Sans", sans-serif`; g.fillStyle = '#06180f'; g.strokeStyle = 'rgba(248,250,226,.92)'; g.lineWidth = 4; g.textBaseline = 'middle'; PUEBLOS.forEach((q, i) => { if (tall && i > 6 && i !== 13) return; const [x, y] = enMapa(q.lon, q.lat), X = mx(x), Y = my(y), s = q.s; g.textAlign = s === 'l' ? 'right' : s === 'r' ? 'left' : 'center'; const X2 = X + (s === 'l' ? -12 : s === 'r' ? 12 : 0), Y2 = Y + (s === 't' ? -16 : s === 'b' ? 16 : 0); g.strokeText(q.n, X2, Y2); g.fillText(q.n, X2, Y2); }); g.globalAlpha = 1; }
+      if (mp > 0.3) { g.globalAlpha = (mp - 0.3) / 0.7 * born; g.font = `600 ${tall ? 12 : 15}px "Mona Sans", sans-serif`; g.fillStyle = '#06180f'; g.strokeStyle = 'rgba(248,250,226,.92)'; g.lineWidth = 4; g.textBaseline = 'middle'; PUEBLOS.forEach((q, i) => { if ((tall || w < 1000) && i > 6 && i !== 13) return; const [x, y] = enMapa(q.lon, q.lat), X = mx(x), Y = my(y), s = q.s; g.textAlign = s === 'l' ? 'right' : s === 'r' ? 'left' : 'center'; const X2 = X + (s === 'l' ? -12 : s === 'r' ? 12 : 0), Y2 = Y + (s === 't' ? -16 : s === 'b' ? 16 : 0); g.strokeText(q.n, X2, Y2); g.fillText(q.n, X2, Y2); }); g.globalAlpha = 1; }
     });
     return () => { dead = true; off(); };
   }, []);
@@ -120,7 +121,7 @@ function Jorge() {
 
 function Values() {
   const t = useContent().about.values, ref = useRef<HTMLElement>(null), pic = useRef<HTMLDivElement>(null);
-  const P = ['casa-blanca', 'inversores-dobles', 'terraza-blanca', 'montgo'];
+  const P = ['casa-blanca', 'inversores-dobles', 'terraza-blanca', 'puerto-denia', 'baterias-dobles', 'montgo'];
   useHours(ref, 33.4, 41);
   useEffect(() => { let x = 0, y = 0, on = 0; return onFrame((_, dt) => { const e = pic.current!; if (!e.offsetParent) return; const i = e.dataset.i, b = ref.current!.getBoundingClientRect(), k = 1 - Math.exp(-dt * 9); on += ((i ? 1 : 0) - on) * k; const tx = (pointer.x * 0.5 + 0.5) * innerWidth - b.left, ty = (pointer.y * 0.5 + 0.5) * innerHeight - b.top, dx = tx - x; x += dx * k; y += (ty - y) * k; e.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-56%) scale(${0.6 + on * 0.4}) rotate(${clamp(dx * 0.05, -9, 9)}deg)`; e.style.opacity = String(on); }); }, []);
   return (

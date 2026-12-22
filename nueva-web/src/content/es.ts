@@ -15,7 +15,7 @@ export const es = {
     skip: 'Saltar al contenido', home: 'Genera Energía, ir al inicio', menu: 'Menú', close: 'Cerrar', lang: 'Idioma',
     nav: { '/servicios': 'Servicios', '/trabajos': 'Trabajos', '/nosotros': 'Nosotros', '/contacto': 'Contacto' } as Record<string, string>,
     cta: 'Pide tu estudio', whatsapp: 'Escríbenos por WhatsApp', waText: 'Hola, os escribo desde la web. Me gustaría saber más sobre poner placas solares.',
-    clock: 'Hora del día en esta web', sun: 'Fuerza del sol',
+    clock: 'Hora del día en esta web', sun: 'Fuerza del sol', pct: ' %',
   },
   hero: {
     h1: ['Amanece.', 'Tu tejado ya trabaja.'],
@@ -71,11 +71,12 @@ export const es = {
     lead: 'Ni catálogo ni bancos de imágenes. Todo lo que ves en esta web lo hemos instalado nosotros.',
     link: 'Ver todos los trabajos',
   },
-  cta: { title: '¿Hablamos de tu tejado?', text: 'Cuéntanos cómo es tu casa y cuánto pagas de luz. El estudio no cuesta nada.', call: 'Llamar' },
+  cta: { title: '¿Hablamos de tu tejado?', text: 'Cuéntanos cómo es tu casa y cuánto pagas de luz. El estudio es gratuito y sin compromiso.', call: 'Llamar' },
   footer: {
     now: 'Ahora mismo en Dénia', up: (a: string, s: string) => `El sol está a ${a}° de altura. Se pone a las ${s}.`,
     down: (r: string) => `El sol se ha puesto. Vuelve a salir a las ${r}.`, before: (r: string) => `Todavía es de noche. El sol sale a las ${r}.`,
     rise: 'Sale', set: 'Se pone', line: 'Instalación de placas solares en la Marina Alta',
+    updated: 'Última actualización: diciembre de 2026',
     legal: { '/aviso-legal': 'Aviso legal', '/privacidad': 'Privacidad', '/cookies': 'Cookies' } as Record<string, string>,
     firma: ['Diseño: Web y Punto', '¿Te gusta esta web?', 'Haz la tuya', 'con Web y Punto'],
   },
@@ -97,6 +98,15 @@ export const es = {
       { id: 'bateria', title: 'Batería', head: 'El sol de mediodía, para cuando llegas a casa.', text: 'La energía que no usas durante el día se queda en casa en lugar de irse a la red. Elegimos la capacidad según lo que gastas por la tarde y por la noche, para que no pagues de más.', list: ['Capacidad según tu consumo', 'Para instalaciones nuevas o ya hechas', 'Menos dependencia de la red', 'Control desde el móvil'], img: 'bateria-garaje', alt: 'Batería e inversor instalados en un garaje' },
       { id: 'cargador', title: 'Cargador para el coche', head: 'Llena el depósito con tu propio tejado.', text: 'Instalamos el punto de carga en tu garaje o parking y lo conectamos a tu instalación solar, para que el coche cargue con lo que sobra siempre que se pueda.', list: ['En garaje, parking o exterior', 'Carga con lo que sobra del sol', 'Integrado con placas y batería', 'Te informamos de las ayudas'], img: 'pergola-mar', alt: 'Placas solares sobre un garaje abierto con vistas al mar' },
     ],
+    all: { title: '¿Las tres a la vez?', text: 'Placas, batería y cargador pensados como un solo sistema, con una sola instalación y un solo presupuesto.', cta: 'Pedir el sistema completo' },
+    who: { // TODO: validar con Jorge (viene de los casos de ejemplo de la web anterior)
+      title: 'Una casa, una empresa o todo un edificio.',
+      items: [
+        ['En tu casa', 'Partimos de tus facturas. Si gastas más por la tarde y por la noche, añadimos batería para que el sol de mediodía te llegue a la cena.', 'Quiero placas en mi casa'],
+        ['En tu empresa', 'Una nave o un local produce justo cuando más consume. Planificamos la obra para que no tengas que parar.', 'Quiero placas en mi empresa'],
+        ['En tu comunidad', 'Una azotea sin uso puede dar luz a varios vecinos. Os ayudamos a presentarlo en la junta y a organizar el reparto de la energía.', 'Quiero placas en mi comunidad'],
+      ],
+    },
     paper: {
       title: 'Del papeleo te olvidas.',
       text: 'Una instalación no termina cuando se atornilla la última placa. Termina cuando está dada de alta y compensando lo que te sobra.',
@@ -109,6 +119,7 @@ export const es = {
       ['¿Necesito batería?', 'No es obligatoria. La recomendamos si gastas mucho por la tarde y la noche. Si no, puedes empezar solo con placas y añadirla más adelante.'],
       ['¿Qué pasa con la energía que no gasto?', 'Con la compensación de excedentes, lo que viertes a la red se descuenta de tu factura. Con batería, además, puedes guardarla.'],
       ['¿Os encargáis de los permisos y las ayudas?', 'Sí. Gestionamos la legalización y te informamos de las ayudas que haya en cada momento.'],
+      ['¿Cuánto se tarda en instalar?', 'Depende del proyecto. En el presupuesto te damos fechas concretas para la instalación y la puesta en marcha.'],
       ['¿Se puede en una comunidad de vecinos o en una nave?', 'Sí. Hacemos viviendas, empresas y comunidades. En comunidades, además, ayudamos a organizar el reparto de la energía.'],
     ],
   },
@@ -140,25 +151,28 @@ export const es = {
     jorge: {
       name: 'Jorge', role: 'Fundador de Genera Energía',
       quote: 'Una instalación solar no se vende: se diseña para cada casa y se cuida durante años.', // TODO: cita de ejemplo, validar con Jorge
-      text: 'Jorge visita los tejados, revisa los diseños y responde cuando algo no está claro. Si le escribes, te contesta él.', // TODO: validar
+      text: 'Fundó Genera con una idea sencilla: que cada cliente entienda su instalación tan bien como nosotros. Por eso visita cada tejado, revisa cada diseño y responde él cuando algo no está claro.', // TODO: validar
       cta: 'Escribir a Jorge', waText: 'Hola, Jorge. Te escribo desde la web de Genera.',
     },
     values: { title: 'Lo que puedes esperar', items: [
-      ['Presupuesto cerrado', 'El precio que firmas es el que pagas.'],
+      ['Presupuesto cerrado', 'El precio que firmas es el que pagas. Y las fechas de la obra van en el presupuesto.'],
       ['Ni de más ni de menos', 'Partimos de tu consumo. Si con seis placas basta, no te ponemos diez.'],
       ['Obra limpia', 'El tejado queda como estaba, pero trabajando.'],
+      ['Equipo propio y de aquí', 'Instaladores, técnicos y atención al cliente. Más de 800 instalaciones nos han enseñado a anticiparnos a cada detalle de un tejado de la Marina Alta.'], // TODO: validar
+      ['Tecnología actual', 'Placas, batería y cargador que se entienden entre ellos, para que tu energía rinda más.'],
       ['Alguien al otro lado', 'Una persona de referencia, antes y después de instalar.'],
     ] },
   },
   contact: {
     h1: 'Cuéntanos tu tejado.',
-    lead: 'Rellena la frase y te la dejamos lista para enviar por WhatsApp.',
+    lead: 'Rellena la frase y te la dejamos lista para enviar por WhatsApp. Sin compromiso.',
     s: {
       hi: 'Hola, soy', name: 'tu nombre', have: 'y quiero instalar en', type: ['mi casa', 'mi empresa', 'mi comunidad de vecinos'],
-      in: 'en', town: 'tu pueblo', pay: 'Pago unos', eur: '€ de luz al mes', want: 'y quiero', opts: ['las placas', 'la batería', 'el cargador'], and: 'y', all: 'todo el sistema', unsure: 'que me aconsejéis',
+      in: 'en', town: 'tu pueblo', pay: 'Pago unos', pre: '', eur: '€ de luz al mes', want: 'y quiero', opts: ['las placas', 'la batería', 'el cargador'], and: 'y', all: 'todo el sistema', unsure: 'que me aconsejéis', or: 'O, si no lo tengo claro,',
     },
-    send: 'Enviar por WhatsApp', mail: 'Prefiero el correo', needName: 'Dinos al menos tu nombre.', subject: 'Estudio solar desde la web',
+    send: 'Enviar por WhatsApp', mail: 'Prefiero el correo', needName: 'Dinos al menos tu nombre.', sentWa: 'Se ha abierto WhatsApp con tu mensaje escrito. Solo falta que lo envíes.', sentMail: 'Se ha abierto tu correo con el mensaje escrito. Solo falta que lo envíes.', subject: 'Estudio solar desde la web',
     privacy: ['Al enviar aceptas la', 'política de privacidad', 'No guardamos nada en esta web.'],
+    after: { title: 'Y después, ¿qué?', items: [['Te contactamos', 'Revisamos lo que nos cuentas y te llamamos.'], ['Visita y estudio', 'Vemos tu tejado y analizamos tu factura.'], ['Propuesta cerrada', 'Un presupuesto claro, sin sorpresas. Tú decides.']] },
     direct: 'O directamente', phone: 'Teléfono', email: 'Correo', wa: 'WhatsApp',
     help: { title: 'Si lo tienes a mano, mejor', items: [['Una factura de la luz', 'Para ver tu consumo real y la potencia contratada.'], ['Una foto del tejado', 'Desde la calle ya nos sirve.'], ['La dirección', 'Para mirar la orientación y las sombras.']] },
     zone: { title: 'Toda la Marina Alta', text: 'Toca tu pueblo y lo ponemos en el mensaje. Si estás cerca, pregúntanos igual.' },
