@@ -1,7 +1,9 @@
-GENERA ENERGÍA · WEB V1 (rediseño «Un día de sol») · 21/12/2026
+GENERA ENERGÍA · WEB V1 (rediseño «Un día de sol») · 22/12/2026
 ================================================================
 CLIENTE (enlaces y Trello): Genera Energía
 RONDAS: 0 de 2
+ESTADO: repasada y lista para enseñar a Jorge (22/12). Está en la rama local pulido-final. NO está subida:
+  la demo de Netlify sigue con la versión del 21/12 hasta que Web y Punto dé el visto bueno.
 WEB OFICIAL de Genera Energía desde el 22/12/2026. Todos los cambios se hacen en esta carpeta.
 
 QUÉ ES
@@ -12,11 +14,40 @@ QUÉ ES
 QUÉ HAY (todo en español e inglés)
   Inicio ........ Amanecer sobre un tejado real de Dénia, casa 3D que pasa el día, calculadora,
                   una obra en 4 fotos y campo de fotos.
-  Servicios ..... Placa por dentro, placas / batería / cargador, papeleo, preguntas.
+  Servicios ..... Placa por dentro, placas / batería / cargador, sistema completo, casa / empresa /
+                  comunidad, papeleo, preguntas.
   Trabajos ...... 32 fotos reales con filtros, visor y comparador antes / durante.
   Nosotros ...... 820 placas que forman un campo, el mapa de la Marina Alta y el logo.
-  Contacto ...... Frase con huecos que prepara el WhatsApp o el correo. Mapa de pueblos.
+  Contacto ...... Frase con huecos que prepara el WhatsApp o el correo, qué pasa después y mapa de
+                  pueblos. Los enlaces «Quiero placas en mi empresa» llegan aquí con la frase empezada.
   Aparte ........ Aviso legal, Privacidad, Cookies y página 404.
+
+CAMBIOS DEL 22/12 (repaso antes de enviarla)
+  Recuperado de la web anterior (ES y EN):
+    · Sistema completo: las tres piezas con una sola instalación y un solo presupuesto.
+    · Para casas, empresas y comunidades de vecinos, cada una con su enlace.
+    · Pregunta «¿Cuánto se tarda en instalar?» y las fechas de la obra en el presupuesto.
+    · Cómo empezó Jorge, el equipo propio, la experiencia en la zona y la tecnología.
+    · Qué pasa después de escribir: te contactamos, visita y estudio, propuesta cerrada.
+    · «Sin compromiso» y la opción «que me aconsejéis» para quien no lo tiene claro.
+  No se han recuperado, a propósito: las 5 reseñas y el 5,0 (eran inventados), la conversación de
+  WhatsApp de ejemplo, las fichas de proyecto sin datos reales y los huecos de equipo sin nombre ni foto.
+  Repaso visual: 320, 360, 390 y 430 px, tableta, móvil en horizontal, 1024, 1440, 1920 y 2560 px.
+
+VELOCIDAD (22/12)
+  La portada en el móvil pasa de unos 950 KB a unos 520 KB, y Trabajos de 2,4 MB a 1,1 MB, con las mismas
+  fotos y animaciones. Los títulos ya no cambian de línea mientras entran.
+  Foto nueva: siempre con «npm run fotos» (nunca subir el JPG de la cámara).
+
+SEO Y GEO (22/12)
+  16 páginas, cada una con su dirección, título y descripción en español e inglés (src/content/es.ts y en.ts,
+  apartado «meta»). La zona es la Marina Alta entera (32 municipios); en inglés, también Costa Blanca.
+  Las direcciones de la web anterior llevan a su página nueva.
+
+SEGURIDAD (22/12)
+  Lista blanca de lo que la web puede cargar: si algún día se añade un mapa, un vídeo o un sistema de
+  reservas, hay que añadirlo en public/_headers o no se verá. La web no guarda datos ni usa cookies.
+  Aviso de fallos: /.well-known/security.txt (renovar antes del 21/12/2027).
 
 CÓMO VERLA EN ESTE ORDENADOR
   En esta carpeta:  npm run build   y después   npm run servir   ->  http://localhost:5530
@@ -47,16 +78,28 @@ PENDIENTE (antes de publicar)
       - Las respuestas de las preguntas frecuentes.
       - «Estudio gratuito», «presupuesto cerrado», «el precio que firmas es el que pagas».
       - Que el papeleo y los permisos van incluidos.
+      - Ayudas: la web anterior decía en un sitio que las tramitan y en otro que solo informan. Ahora dice que
+        informan. ¿Cuál es la buena?
+      - Empresas: «planificamos la obra para que no tengas que parar».
+      - Comunidades: «os ayudamos a presentarlo en la junta y a organizar el reparto».
+      - Que las fechas de la obra van en el presupuesto.
+      - Que el equipo es propio (instaladores, técnicos y atención al cliente).
       - Que todas las fotos son instalaciones suyas (la web lo afirma) y puede publicarlas.
       - Que la obra de las 4 fotos es de Xàbia.
       - Dónde está la nave: por la foto podría no ser de la Marina Alta.
       - Que el 616 28 39 92 tiene WhatsApp.
+      - Material que falta y sumaría: foto de Jorge y del equipo, nombres, pueblo y datos de algunas obras,
+        reseñas reales de Google, marcas y garantías, y si atienden en inglés.
   · La portada dice «más energía de la que gasta tu casa en todo el día» a media mañana: depende de
     la casa. Validar o suavizar.
   · Legales: completar lo que va entre corchetes y revisarlo con un profesional.
   · No hay reseñas: añadir solo reales, si Jorge las pasa.
   · Las letras gigantes del pie están redibujadas a partir del logo en PNG. Pedir el original vectorial.
   · Firma de Web y Punto en el pie: sin enlace hasta que la agencia tenga dominio.
+  · Cuentas (lo hace Web y Punto): el repositorio de GitHub es PÚBLICO y se lee este LEEME; pasarlo a privado.
+    Dos pasos en GitHub y Netlify. Con el dominio: a nombre de Jorge, y SPF, DKIM y DMARC del correo
+    genera-energia.net.
+  · Al publicar: Google Search Console + sitemap, ficha de Google Business y medir la velocidad con PageSpeed.
   · Al publicar (SOLO con el visto bueno de Web y Punto): cambiar el dominio y poner indexable: true en
     src/lib/site.ts, y quitar X-Robots-Tag en public/_headers.
   · Mapa y puntos de Nosotros: son un dibujo, no direcciones reales (la web lo avisa).
