@@ -3,14 +3,14 @@ import type { Content } from './es';
 /** English copy. Same structure as es.ts: if you change a line there, change it here too. */
 export const en: Content = {
   meta: {
-    '/': ['Solar panels in the Marina Alta | Genera Energía', 'We design, install and certify solar panels, batteries and EV chargers in Dénia, Jávea, Calpe and across the Marina Alta. Free assessment.'],
-    '/servicios': ['Solar panels, battery and EV charger | Genera Energía', 'Turnkey solar installation in the Marina Alta: panels, battery and car charger, with permits and certification included.'],
-    '/trabajos': ['Solar installations in the Marina Alta | Genera Energía', 'Real photos of solar installations on tiled roofs, flat roofs, warehouses and gardens in the Marina Alta.'],
+    '/': ['Solar panels in Marina Alta, Costa Blanca | Genera Energía', 'We design, install and certify solar panels, batteries and EV chargers across the Marina Alta, Costa Blanca: Dénia, Jávea, Calpe, Moraira. Free assessment.'],
+    '/servicios': ['Solar panels, battery and EV charger | Genera Energía', 'Turnkey solar installation in the Marina Alta, Costa Blanca: panels, battery and car charger, with permits and certification included.'],
+    '/trabajos': ['Solar installations on the Costa Blanca | Genera Energía', 'Real photos of solar installations on tiled roofs, flat roofs, warehouses and gardens in the Marina Alta.'],
     '/nosotros': ['About us | Genera Energía, Marina Alta', 'The Genera Energía team surveys your roof, fits your panels and stays with you afterwards. Over 800 installations.'],
-    '/contacto': ['Contact and free assessment | Genera Energía', 'Tell us about your home and your electricity bill. We reply by WhatsApp, phone or email. Marina Alta.'],
+    '/contacto': ['Contact and free assessment | Genera Energía', 'Tell us about your home and your electricity bill. We reply by WhatsApp, phone or email. Solar panels in the Marina Alta, Costa Blanca.'],
     '/aviso-legal': ['Legal notice | Genera Energía', 'Legal notice and terms of use of the Genera Energía website.'],
-    '/privacidad': ['Privacy policy | Genera Energía', 'What data we process when you contact us and how to control it.'],
-    '/cookies': ['Cookie policy | Genera Energía', 'This website uses no tracking cookies.'],
+    '/privacidad': ['Privacy policy | Genera Energía', 'What data Genera Energía processes when you contact us by WhatsApp, phone or email, what we use it for and how you can control it.'],
+    '/cookies': ['Cookie policy | Genera Energía', 'The Genera Energía website uses no analytics or advertising cookies. What is stored on your device and what happens when you open WhatsApp.'],
     '/404': ['Page not found | Genera Energía', 'This page does not exist.'],
   },
   ui: {

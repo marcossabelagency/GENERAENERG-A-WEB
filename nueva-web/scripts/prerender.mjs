@@ -125,6 +125,8 @@ await writeFile(path.join(DIST, 'robots.txt'), robots);
 const redirects = [
   '# Generado por scripts/prerender.mjs: no editar a mano.',
   ...urls.filter((u) => u !== '/').map((u) => `${u}  /${fileFor(u)}  200`),
+  // direcciones de la web anterior (demo del 19/11): siguen llevando a su sitio
+  ...['equipo', 'trabajo', 'proyecto-vivienda', 'proyecto-empresa', 'proyecto-comunidad'].flatMap((v) => { const a = v === 'equipo' ? '/nosotros' : v === 'trabajo' ? '/trabajos' : '/servicios'; return [`/${v}  ${a}  301`, `/${v}.html  ${a}  301`]; }),
   '/*  /404.html  404',
   '',
 ].join('\n');

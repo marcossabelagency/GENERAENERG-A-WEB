@@ -2,13 +2,13 @@
 export const es = {
   meta: {
     '/': ['Placas solares en la Marina Alta | Genera Energía', 'Diseñamos, instalamos y legalizamos placas solares, baterías y cargadores de coche en Dénia, Xàbia, Calp y toda la Marina Alta. Estudio gratuito.'],
-    '/servicios': ['Placas, batería y cargador en la Marina Alta | Genera Energía', 'Instalación fotovoltaica llave en mano en la Marina Alta: placas solares, batería y cargador para el coche, con permisos y legalización incluidos.'],
+    '/servicios': ['Placas, batería y cargador, Marina Alta | Genera Energía', 'Instalación fotovoltaica llave en mano en la Marina Alta: placas solares, batería y cargador para el coche, con permisos y legalización incluidos.'],
     '/trabajos': ['Instalaciones solares en la Marina Alta | Genera Energía', 'Fotos reales de instalaciones solares en tejados de teja, cubiertas planas, naves y jardines de la Marina Alta.'],
     '/nosotros': ['Quiénes somos | Genera Energía, Marina Alta', 'El equipo de Genera Energía estudia tu tejado, instala tus placas y sigue contigo después. Más de 800 instalaciones.'],
     '/contacto': ['Contacto y estudio gratuito | Genera Energía', 'Cuéntanos cómo es tu casa y cuánto pagas de luz. Te respondemos por WhatsApp, teléfono o correo. Marina Alta.'],
     '/aviso-legal': ['Aviso legal | Genera Energía', 'Aviso legal y condiciones de uso de la web de Genera Energía.'],
-    '/privacidad': ['Política de privacidad | Genera Energía', 'Qué datos tratamos cuando nos contactas y cómo controlarlos.'],
-    '/cookies': ['Política de cookies | Genera Energía', 'Esta web no usa cookies de seguimiento.'],
+    '/privacidad': ['Política de privacidad | Genera Energía', 'Qué datos trata Genera Energía cuando nos contactas por WhatsApp, teléfono o correo, para qué los usamos y cómo puedes controlarlos.'],
+    '/cookies': ['Política de cookies | Genera Energía', 'La web de Genera Energía no usa cookies de análisis ni de publicidad. Te contamos qué se guarda en tu dispositivo y qué pasa al abrir WhatsApp.'],
     '/404': ['Página no encontrada | Genera Energía', 'Esta página no existe.'],
   } as Record<string, [string, string]>,
   ui: {

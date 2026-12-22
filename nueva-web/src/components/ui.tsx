@@ -36,7 +36,7 @@ export function Btn({ to, hash, href, children, kind = 'main', onClick, type }: 
   const cls = `btn btn-${kind}`;
   const inner = <><span className="btn-fill" aria-hidden="true" /><span className="btn-t">{children}</span><span className="btn-i"><Arrow /></span></>;
   if (to) return <Link className={cls} to={to} hash={hash} onClick={onClick}>{inner}</Link>;
-  if (href) return <a className={cls} href={href} onClick={onClick} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{inner}</a>;
+  if (href) return <a className={cls} href={href} onClick={onClick} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{inner}</a>;
   return <button className={cls} type={type ?? 'button'} onClick={onClick}>{inner}</button>;
 }
 
@@ -69,6 +69,6 @@ export function Rise({ children, className = '', d = 0 }: { children: ReactNode;
 export const WaIcon = ({ s = 26 }: { s?: number }) => <svg viewBox="0 0 24 24" width={s} height={s} fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.8 4.9-1.3A9.9 9.9 0 1 0 12 2Zm0 1.8a8.1 8.1 0 1 1-4.1 15.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 0 1 12 3.8Zm-3.3 4c-.2 0-.5 0-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3l-.6-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.8-.7-1.3-1.5-1.4-1.8-.2-.2 0-.4.1-.5l.4-.4.2-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.6Z" /></svg>;
 export function WhatsApp() {
   const t = useContent();
-  return <a className="wa" href={waLink(t.ui.waText)} target="_blank" rel="noopener" aria-label={t.ui.whatsapp}><WaIcon /></a>;
+  return <a className="wa" href={waLink(t.ui.waText)} target="_blank" rel="noopener noreferrer" aria-label={t.ui.whatsapp}><WaIcon /></a>;
 }
 export const Phone = ({ className }: { className?: string }) => <a className={className} href={`tel:${SITE.tel}`}>{SITE.phone}</a>;

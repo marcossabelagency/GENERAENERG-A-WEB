@@ -40,7 +40,7 @@ export default function Contact() {
       <section className="wrap con-s"><Words text={t.after.title} className="d2" /><ol>{t.after.items.map(([h, d], i) => <li key={h}><Rise d={i * 90}><h3 className="d3">{h}</h3><p>{d}</p></Rise></li>)}</ol></section>
       <section ref={b} className="wrap con-2">
         <div className="con-z"><Words text={t.zone.title} className="d2" /><p className="lead">{t.zone.text}</p>
-          <Rise className="con-d"><h2>{t.direct}</h2><Phone /><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a href={waLink(c.ui.waText)} target="_blank" rel="noopener"><WaIcon s={22} /> {t.wa}</a></Rise>
+          <Rise className="con-d"><h2>{t.direct}</h2><Phone /><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a href={waLink(c.ui.waText)} target="_blank" rel="noopener noreferrer"><WaIcon s={22} /> {t.wa}</a></Rise>
           <Rise className="con-h"><h2>{t.help.title}</h2><ul>{t.help.items.map(([h, d]) => <li key={h}><b>{h}</b><span>{d}</span></li>)}</ul></Rise></div>
         <div className="cmap">
           <svg viewBox="0 0 1000 722" aria-hidden="true"><path className="cm-t" d={trazo(BORDE01, 1000, 722, true)} />{[0, 1, 2, 3].map((k) => <path key={k} className="cm-c" style={{ opacity: k ? 0.36 - k * 0.09 : 1, strokeWidth: k ? 2 : 4 }} transform={`translate(${k * 15} ${k * -5})`} d={trazo(COSTA01, 1000, 722)} />)}</svg>

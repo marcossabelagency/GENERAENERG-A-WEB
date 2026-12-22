@@ -7,6 +7,8 @@ export const PUEBLOS: { n: string; lon: number; lat: number; s: 'l' | 'r' | 't' 
   { n: 'Pedreguer', lon: 0.033, lat: 38.794, s: 'l' }, { n: 'Ondara', lon: 0.018, lat: 38.828, s: 'r' }, { n: 'El Verger', lon: 0.006, lat: 38.848, s: 'l' }, { n: 'Orba', lon: -0.066, lat: 38.78, s: 'b' },
   { n: 'Xaló', lon: -0.011, lat: 38.742, s: 'b' }, { n: 'Pego', lon: -0.118, lat: 38.843, s: 'b' }, { n: 'Parcent', lon: -0.066, lat: 38.745, s: 'l' }, { n: 'La Vall de Laguar', lon: -0.12, lat: 38.782, s: 'l' },
 ];
+/** Los 32 municipios, para los datos que leen Google y las IA (zona de trabajo) */
+export const MARINA_ALTA = ['Alcalalí', 'Beniarbeig', 'Benidoleig', 'Benigembla', 'Benimeli', 'Benissa', 'Calp', 'Castell de Castells', 'Dénia', 'Gata de Gorgos', 'Llíber', 'Murla', 'Ondara', 'Orba', 'Parcent', 'Pedreguer', 'Pego', 'El Poble Nou de Benitatxell', 'Els Poblets', "El Ràfol d'Almúnia", 'Sagra', 'Sanet i els Negrals', 'Senija', 'Teulada-Moraira', 'Tormos', "La Vall d'Alcalà", "La Vall d'Ebo", 'La Vall de Gallinera', 'La Vall de Laguar', 'El Verger', 'Xàbia', 'Xaló'];
 const X0 = -0.235, X1 = 0.234, Y0 = 38.628, Y1 = 38.892, K = Math.cos((38.76 * Math.PI) / 180);
 /** proporción ancho/alto del mapa */
 export const MAPA = ((X1 - X0) * K) / (Y1 - Y0);

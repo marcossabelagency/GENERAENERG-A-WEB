@@ -51,7 +51,7 @@ export function Footer() {
       <div className="wrap foot-grid">
         <RealSun />
         <nav aria-label={t.ui.menu}>{Object.entries(t.ui.nav).map(([to, l]) => <Link key={to} to={to}>{l}</Link>)}</nav>
-        <div className="foot-c"><Phone /><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a href={waLink(t.ui.waText)} target="_blank" rel="noopener">WhatsApp</a></div>
+        <div className="foot-c"><Phone /><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a><a href={waLink(t.ui.waText)} target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
       </div>
       <svg ref={word} className="wordmark" viewBox={LOGO_BOX} role="img" aria-label="Genera">
         <defs><linearGradient id="ray" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#b6cc00" /><stop offset=".55" stopColor="#5bb040" /><stop offset="1" stopColor="#187449" /></linearGradient></defs>
