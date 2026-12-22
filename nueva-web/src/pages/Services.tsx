@@ -56,7 +56,7 @@ function Items() {
       <svg ref={cab} className="cable" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={D} className="g-c" /><path d={D} className="m-c" /></svg>
       {t.items.map((s, i) => (
         <section key={s.id} id={s.id} className={`wrap srv-i ${i % 2 ? 'is-r' : ''}`}>
-          <div className="srv-f"><Foto id={s.img} alt={s.alt} sizes="(max-width: 900px) 100vw, 56vw" /></div>
+          <div className="srv-f"><Foto id={s.img} alt={s.alt} sizes="(max-width: 639px) 80vw, (max-aspect-ratio: 9/10) 100vw, 56vw" /></div>
           <div className="srv-t"><Words text={s.title} className="d2" /><Rise><p className="srv-h">{s.head}</p><p>{s.text}</p><ul>{s.list.map((l) => <li key={l}>{l}</li>)}</ul><Link className="tlink" to="/contacto">{c.ui.cta}<Arrow /></Link></Rise></div>
         </section>
       ))}

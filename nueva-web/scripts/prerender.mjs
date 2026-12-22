@@ -25,11 +25,33 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const SSR = path.join(ROOT, '.ssr');
 
-const { render, allPageIds, pathFor, SITE } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href);
+const { render, prepara, allPageIds, pathFor, SITE } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href);
+
+await prepara();
+
+// Velocidad: cada página avisa al navegador de su código y de la letra, para que los pida a la vez que el resto
+const manifest = JSON.parse(await readFile(path.join(DIST, '.vite/manifest.json'), 'utf8'));
+const FUENTE = Object.values(manifest).find((m) => /mona-sans.*\.woff2$/.test(m.file))?.file ?? Object.values(manifest).flatMap((m) => m.assets ?? []).find((f) => /mona-sans.*\.woff2$/.test(f));
+if (!FUENTE) throw new Error('[prerender] no encuentro la fuente en el manifiesto');
+const PAGINA = { '/': 'Home', '/servicios': 'Services', '/trabajos': 'Projects', '/nosotros': 'About', '/contacto': 'Contact', '/aviso-legal': 'Legal', '/privacidad': 'Legal', '/cookies': 'Legal', '/404': 'NotFound' };
+const entrada = Object.keys(manifest).find((k) => manifest[k].isEntry);
+function precargas(id) {
+  const vistos = new Set([entrada, ...Object.keys(manifest).filter((k) => template.includes(`href="/${manifest[k].file}"`))]), out = [];
+  (function baja(k) { if (vistos.has(k)) return; vistos.add(k); out.push(manifest[k].file); (manifest[k].imports ?? []).forEach(baja); })(`src/pages/${PAGINA[id]}.tsx`);
+  return [`<link rel="preload" as="font" type="font/woff2" href="/${FUENTE}" crossorigin />`, ...out.map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`)].join('\n    ');
+}
 
 const SITE_URL = SITE.url, INDEXABLE = SITE.indexable;
 
-const template = await readFile(path.join(DIST, 'index.html'), 'utf8');
+let template = await readFile(path.join(DIST, 'index.html'), 'utf8');
+// Velocidad: los estilos (unos 13 KB comprimidos) viajan dentro de la página; así el texto se pinta sin esperar otro archivo
+{
+  const hoja = template.match(/<link rel="stylesheet"[^>]*href="\/([^"]+\.css)"[^>]*>/);
+  if (!hoja) throw new Error('[prerender] no encuentro la hoja de estilos');
+  const css = await readFile(path.join(DIST, hoja[1]), 'utf8');
+  template = template.replace(hoja[0], () => `<style>${css}</style>`);
+  await rm(path.join(DIST, hoja[1]));
+}
 if (!template.includes('<!--seo:start-->') || !template.includes('<div id="root"></div>')) {
   throw new Error('[prerender] dist/index.html no tiene las marcas <!--seo:start--> / <div id="root">');
 }
@@ -37,10 +59,10 @@ if (!template.includes('<!--seo:start-->') || !template.includes('<div id="root"
 /** Dirección → archivo: / → index.html · /servicios → servicios.html · /en → en.html */
 const fileFor = (urlPath) => (urlPath === '/' ? 'index.html' : `${urlPath.slice(1)}.html`);
 
-function page(html, head, lang, urlPath) {
+function page(html, head, lang, urlPath, id) {
   return template
     .replace('<html lang="es" data-tone="night">', `<html lang="${lang}" data-tone="${urlPath === '/' || urlPath === '/en' ? 'night' : 'day'}">`)
-    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => head)
+    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => head).replace('</head>', () => `  ${precargas(id)}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root" data-page="${urlPath}">${html}</div>`);
 }
 
@@ -53,7 +75,7 @@ for (const id of ids) {
     if (html.length < 500) throw new Error(`[prerender] ${urlPath} ha salido casi vacía`);
     const file = path.join(DIST, fileFor(urlPath));
     await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, page(html, head, lang, urlPath));
+    await writeFile(file, page(html, head, lang, urlPath, id));
     urls.push(urlPath);
   }
 }
@@ -61,7 +83,7 @@ for (const id of ids) {
 // 404: sin indexar
 {
   const { html, head } = await render('/404');
-  await writeFile(path.join(DIST, '404.html'), page(html, head, 'es', '/404'));
+  await writeFile(path.join(DIST, '404.html'), page(html, head, 'es', '/404', '/404'));
 }
 
 // Mapa de la web, con la pareja de cada página en el otro idioma
@@ -122,4 +144,5 @@ await writeFile(path.join(DIST, '_redirects'), redirects);
 }
 
 await rm(SSR, { recursive: true, force: true });
+await rm(path.join(DIST, '.vite'), { recursive: true, force: true });
 console.log(`[prerender] ${urls.length} páginas (${ids.length} × ES/EN) + sitemap.xml, robots.txt (${INDEXABLE ? 'abierto' : 'cerrado, demo'}), _redirects y 404.html`);

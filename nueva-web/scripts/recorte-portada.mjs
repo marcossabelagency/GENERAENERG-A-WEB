@@ -53,6 +53,6 @@ const img = () => sharp(out, { raw: { width: W, height: H, channels: 4 } });
 // se corta el cielo vacío de arriba (20 %) y se guarda el resto
 const top = Math.round(H * 0.2), crop = { left: 0, top, width: W, height: H - top };
 await Promise.all([
-  ...[2048, 1280].map((w) => img().extract(crop).toBuffer({ resolveWithObject: true }).then(({ data: d, info }) => sharp(d, { raw: { width: info.width, height: info.height, channels: 4 } }).resize(w).webp({ quality: w === 2048 ? 80 : 74, alphaQuality: 88, effort: 6 }).toFile(`public/fotos/portada-${w}.webp`))),
+  ...[2048, 1600].map((w) => img().extract(crop).toBuffer({ resolveWithObject: true }).then(({ data: d, info }) => sharp(d, { raw: { width: info.width, height: info.height, channels: 4 } }).resize(w).webp({ quality: w === 2048 ? 80 : 78, alphaQuality: 88, effort: 6 }).toFile(`public/fotos/portada-${w}.webp`))),
   sharp(zones, { raw: { width: W, height: H, channels: 3 } }).extract(crop).toBuffer({ resolveWithObject: true }).then(({ data: d, info }) => sharp(d, { raw: { width: info.width, height: info.height, channels: 3 } }).blur(1.2).resize(1024).webp({ quality: 70 }).toFile('public/fotos/portada-zonas.webp')),
 ]);

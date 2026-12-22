@@ -1,7 +1,7 @@
 /**
  * fotos.mjs — optimiza las fotos de Jorge para la web.
  *   node scripts/fotos.mjs "<carpeta con los JPG de FOTOS-GENERA ya descomprimidos>"
- * Los originales nunca se tocan. Quita los datos de ubicación (EXIF/GPS) y guarda WebP en 3 tamaños en public/fotos/,
+ * Los originales nunca se tocan. Quita los datos de ubicación (EXIF/GPS) y guarda WebP (3 tamaños) y AVIF (4, con uno intermedio para móvil) en public/fotos/,
  * y src/content/fotos.json con el tamaño y un color medio de cada foto (para reservar el hueco mientras carga).
  */
 import sharp from 'sharp';
@@ -35,6 +35,8 @@ await Promise.all(Object.entries(FOTOS).map(async ([slug, file]) => {
   info[slug] = { w: i.width, h: i.height, c: '#' + [dominant.r, dominant.g, dominant.b].map((v) => v.toString(16).padStart(2, '0')).join('') };
   // en las verticales el ancho máximo es menor: lo que cuenta es el lado largo
   for (const w of WIDTHS) await sharp(data).resize({ width: Math.min(w, i.width), withoutEnlargement: true }).webp({ quality: w === 1800 ? 78 : 76, effort: 5 }).toFile(`${OUT}/${slug}-${w}.webp`);
+  // AVIF: los que usa casi todo el mundo; el de 720 es el justo para la mayoría de teléfonos
+  for (const w of [480, 720, 960, 1800]) await sharp(data).resize({ width: Math.min(w, i.width), withoutEnlargement: true }).avif({ quality: 54, effort: 5 }).toFile(`${OUT}/${slug}-${w}.avif`);
 }));
 await writeFile('src/content/fotos.json', JSON.stringify(Object.fromEntries(Object.keys(FOTOS).map((k) => [k, info[k]])), null, 1));
 console.log(Object.keys(info).length, 'fotos');

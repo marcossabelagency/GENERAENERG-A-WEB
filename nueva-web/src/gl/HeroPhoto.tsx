@@ -85,8 +85,8 @@ export function HeroPhoto({ progress, alt }: { progress: RefObject<number>; alt:
     const p = program(cv, FRAG, { alpha: true, premultipliedAlpha: true });
     if (!p) { document.documentElement.classList.add('no-gl'); return; }
     let ready = false, dead = false, born = 0;
-    const big = Math.max(innerWidth, innerHeight * 0.9) * Math.min(devicePixelRatio, 2) > 1300;
-    Promise.all([load(recurso(`/fotos/portada-${big || UNICO ? 2048 : 1280}.webp`)), load(recurso('/fotos/portada-zonas.webp'))]).then(([a, b]) => {
+    const big = innerWidth > 760; // la misma condición que la precarga de seo.ts: si no, el teléfono baja las dos
+    Promise.all([load(recurso(`/fotos/portada-${big || UNICO ? 2048 : 1600}.webp`)), load(recurso('/fotos/portada-zonas.webp'))]).then(([a, b]) => {
       if (dead) return;
       p.texture('uImg', 0, a, true); p.texture('uZone', 1, b); ready = true;
     });
@@ -129,7 +129,7 @@ export function HeroPhoto({ progress, alt }: { progress: RefObject<number>; alt:
   return (
     <>
       <canvas ref={ref} className="hero-photo" role="img" aria-label={alt} />
-      <img ref={img} className="hero-fallback" src={recurso('/fotos/puerto-denia-960.webp')} alt="" loading="lazy" />
+      <img ref={img} className="hero-fallback" src={recurso('/fotos/puerto-denia-960.webp')} srcSet={UNICO ? undefined : '/fotos/puerto-denia-480.webp 480w, /fotos/puerto-denia-960.webp 960w, /fotos/puerto-denia-1800.webp 1800w'} sizes="100vw" width="2048" height="1536" alt="" loading="lazy" />
     </>
   );
 }

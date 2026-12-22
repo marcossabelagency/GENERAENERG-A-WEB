@@ -9,8 +9,8 @@ import { Btn, Link, Phone } from './ui';
 export function Logo() {
   return (
     <span className="logo" aria-hidden="true">
-      <img className="logo-dark" src={recurso('/marca/genera-logo-horizontal.png')} width="367" height="235" alt="" />
-      <img className="logo-light" src={recurso('/marca/genera-logo-horizontal-negativo.png')} width="367" height="235" alt="" />
+      <img className="logo-dark" src={recurso('/marca/genera-logo-horizontal.webp')} width="367" height="235" alt="" />
+      <img className="logo-light" src={recurso('/marca/genera-logo-horizontal-negativo.webp')} width="367" height="235" alt="" />
     </span>
   );
 }

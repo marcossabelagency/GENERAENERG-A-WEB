@@ -3,6 +3,7 @@ import { parsePath, pathFor, type Lang, type PageId } from './urls';
 import { scrollToTop, jumpTo } from './scroll';
 import { day } from './day';
 import { UNICO } from './recurso';
+import { traePagina } from '../pages';
 
 /**
  * Enrutado sin recargar la página. Al cambiar de página el cielo (que no se desmonta) viaja en el tiempo hasta la hora de
@@ -22,7 +23,7 @@ else if (typeof window !== 'undefined') {
   addEventListener('popstate', () => go(parsePath(location.pathname), location.hash, false));
 }
 
-let timer = 0;
+let timer = 0, vez = 0;
 function go(next: Loc, hash: string, push: boolean) {
   const same = next.id === loc.id;
   if (push && !UNICO) history.pushState(null, '', pathFor(next.id, next.lang) + hash);
@@ -31,7 +32,10 @@ function go(next: Loc, hash: string, push: boolean) {
   leaving = true; emit();
   day.travel();
   clearTimeout(timer);
-  timer = window.setTimeout(() => {
+  const trae = traePagina(next.id), turno = ++vez;
+  timer = window.setTimeout(async () => {
+    try { await trae; } catch { location.href = pathFor(next.id, next.lang) + hash; return; } // sin conexión o web recién actualizada: carga normal
+    if (turno !== vez) return;
     loc = next; leaving = false;
     document.documentElement.lang = next.lang;
     scrollToTop(false);

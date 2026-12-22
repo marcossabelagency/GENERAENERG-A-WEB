@@ -23,7 +23,7 @@ export function headTags() {
     ...(nf ? [] : [`<link rel="canonical" href="${url}" />`, ...(['es', 'en'] as const).map((l) => `<link rel="alternate" hreflang="${l}" href="${u + pathFor(id, l)}" />`), `<link rel="alternate" hreflang="x-default" href="${u + pathFor(id, 'es')}" />`]),
     '<meta property="og:type" content="website" />', '<meta property="og:site_name" content="Genera Energía" />', `<meta property="og:title" content="${esc(title)}" />`, `<meta property="og:description" content="${esc(desc)}" />`, `<meta property="og:url" content="${url}" />`, `<meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}" />`,
     `<meta property="og:image" content="${u}/og-image.jpg" />`, '<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />', '<meta name="twitter:card" content="summary_large_image" />',
-    id === '/' ? '<link rel="preload" as="image" href="/fotos/portada-1280.webp" media="(max-width: 760px)" /><link rel="preload" as="image" href="/fotos/portada-2048.webp" media="(min-width: 761px)" />' : '',
+    id === '/' ? '<link rel="preload" as="image" href="/fotos/portada-1600.webp" media="(max-width: 760px)" /><link rel="preload" as="image" href="/fotos/portada-2048.webp" media="(min-width: 761px)" />' : '',
     `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`, '<!--seo:end-->',
   ].filter(Boolean).join('\n    ');
 }

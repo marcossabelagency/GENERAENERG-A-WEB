@@ -15,7 +15,7 @@ export function Works() {
     const imgs = box.current!.querySelectorAll<HTMLElement>('.ob'); let line = -1;
     imgs.forEach((e, i) => {
       if (i) { const k = smooth(f, i - 0.42, i + 0.42), x = k * (100 + SLOPE); if (k > 0 && k < 1) line = x; e.style.clipPath = k >= 1 ? 'none' : `polygon(0 0,${x}% 0,${x - SLOPE}% 100%,0 100%)`; e.style.visibility = k > 0 ? 'visible' : 'hidden'; }
-      (e.firstElementChild as HTMLElement).style.transform = `scale(${(1.13 - range(f, i - 0.5, i + 1) * 0.07).toFixed(4)})`;
+      e.querySelector('img')!.style.transform = `scale(${(1.13 - range(f, i - 0.5, i + 1) * 0.07).toFixed(4)})`;
     });
     beam.current!.style.opacity = line < 0 ? '0' : String(Math.min(1, line / 8, (100 + SLOPE - line) / 8));
     if (line >= 0) beam.current!.querySelectorAll('line').forEach((l) => { l.setAttribute('x1', String(line)); l.setAttribute('x2', String(line - SLOPE)); });

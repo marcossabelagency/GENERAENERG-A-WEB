@@ -1,4 +1,4 @@
-import { useEffect, useRef, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import fotos from '../content/fotos.json';
 import { useContent } from '../content';
 import { navigate, useLoc } from '../lib/router';
@@ -11,8 +11,10 @@ type FotoId = keyof typeof fotos;
 /** Foto de Jorge en WebP, con su hueco reservado y el tamaño justo para cada pantalla. */
 export function Foto({ id, alt, sizes = '100vw', eager, className, style }: { id: string; alt: string; sizes?: string; eager?: boolean; className?: string; style?: CSSProperties }) {
   const f = fotos[id as FotoId];
-  return <img className={className} style={{ backgroundColor: f.c, ...style }} alt={alt} width={f.w} height={f.h} sizes={sizes} decoding="async" loading={eager ? 'eager' : 'lazy'}
+  const img = <img className={className} style={{ backgroundColor: f.c, ...style }} alt={alt} width={f.w} height={f.h} sizes={sizes} decoding="async" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined}
     src={recurso(`/fotos/${id}-960.webp`)} srcSet={UNICO ? undefined : `/fotos/${id}-480.webp 480w, /fotos/${id}-960.webp 960w, /fotos/${id}-1800.webp ${Math.min(1800, f.w)}w`} />;
+  if (UNICO) return img;
+  return <picture><source type="image/avif" sizes={sizes} srcSet={[480, 720, 960, 1800].map((w) => `/fotos/${id}-${w}.avif ${Math.min(w, f.w)}w`).join(', ')} />{img}</picture>;
 }
 export const fotoRatio = (id: string) => { const f = fotos[id as FotoId]; return f.w / f.h; };
 
@@ -50,12 +52,12 @@ export function useInView<T extends HTMLElement>(margin = '0px 0px -12% 0px') {
   return ref;
 }
 
-/** Titular que sube palabra a palabra, ganando peso como si le diera el sol. */
+/** Titular que sube palabra a palabra, ganando peso como si le diera el sol. Cada palabra reserva su ancho final (data-w): así no cambia de línea mientras crece. */
 export function Words({ text, as: Tag = 'h2', className = '' }: { text: string; as?: 'h1' | 'h2' | 'h3' | 'p'; className?: string }) {
   const ref = useInView<HTMLHeadingElement>();
   return (
     <Tag ref={ref} className={`words ${className}`} aria-label={text}>
-      {text.split(' ').map((w, i) => <span key={i} aria-hidden="true" className="w"><span style={{ '--i': i } as CSSProperties}>{w}</span>{' '}</span>)}
+      {text.split(' ').map((w, i) => <Fragment key={i}><span aria-hidden="true" className="w" data-w={w}><span style={{ '--i': i } as CSSProperties}>{w}</span></span>{' '}</Fragment>)}
     </Tag>
   );
 }

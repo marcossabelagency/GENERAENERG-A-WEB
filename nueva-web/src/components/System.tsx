@@ -41,10 +41,10 @@ export function System() {
       s.frame({ p: 0, hour: 12, t: 0, w: el.clientWidth, h: el.clientHeight, px: 0, py: 0, tall: false });
       scene = s; el.style.opacity = '1';
     };
-    // se prepara antes de llegar, cuando el navegador está libre
-    const idle = setTimeout(() => { if (!asked) start().catch(() => { /* sin 3D: quedan los textos */ }); }, 1800);
+    // se prepara antes de llegar: en cuanto alguien empieza a bajar o, si se queda mirando, a los 4 segundos
+    const idle = setTimeout(() => { if (!asked) start().catch(() => { /* sin 3D: quedan los textos */ }); }, 4000);
     const off = onFrame((time, dt) => {
-      if (!asked && view.y > view.h * 0.6) start().catch(() => {});
+      if (!asked && view.y > 24) start().catch(() => {});
       if (!scene || !st.current.vis) return;
       born = Math.min(1, born + dt);
       const L: Labels = scene.frame({ p: st.current.p, hour: ((day.hour % 24) + 24) % 24, t: time, w: el.clientWidth, h: el.clientHeight, px: pointer.sx, py: pointer.sy, tall: el.clientWidth / el.clientHeight < 0.9 });

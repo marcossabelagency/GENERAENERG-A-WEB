@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { useContent } from '../content';
 import { useHours } from '../lib/day';
 import { lockScroll } from '../lib/scroll';
@@ -63,15 +63,15 @@ export default function Projects() {
   useEffect(() => { if (!id) return; lockScroll(true); return () => lockScroll(false); }, [id]);
   const list = ITEMS.filter((i) => kind === 'all' || i[1] === kind);
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div ref={ref} className="wrap prj">
         <Words as="h1" text={t.h1} className="d1" /><p className="lead">{t.lead}</p>
         <div className="flt" role="group">{Object.entries(t.filters).map(([k, n]) => <button key={k} type="button" aria-pressed={kind === k} onClick={(e) => { setKind(k); const b = e.currentTarget, f = b.parentElement!; f.scrollTo({ left: b.offsetLeft - (f.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }}>{kind === k && <motion.i layoutId="flt" transition={spring} />}<span>{n}</span><small>{k === 'all' ? ITEMS.length : ITEMS.filter((i) => i[1] === k).length}</small></button>)}</div>
         <ul className="mos">
           <AnimatePresence mode="popLayout" initial={false}>
-            {list.map(([f, , big]) => (
+            {list.map(([f, , big], n) => (
               <motion.li key={f} layout={ready} initial={{ opacity: 0, scale: 0.86 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.86 }} transition={spring} className={`${big === 2 ? 'is-2' : ''} ${fotoRatio(f) < 1 ? 'is-v' : ''}`}>
-                <button type="button" onClick={() => set(f)} aria-label={`${t.open}: ${t.items[f]}`}><motion.span layoutId={`f-${f}`} className="mos-f" style={{ borderRadius: 14 }} transition={spring}><Foto id={f} alt={t.items[f]} sizes={big === 2 ? '(max-width: 760px) 92vw, 50vw' : '(max-width: 760px) 46vw, 25vw'} /></motion.span><span className="mos-c">{t.items[f]}</span></button>
+                <button type="button" onClick={() => set(f)} aria-label={`${t.open}: ${t.items[f]}`}><motion.span layoutId={`f-${f}`} className="mos-f" style={{ borderRadius: 14 }} transition={spring}><Foto id={f} alt={t.items[f]} eager={!n} sizes={big === 2 ? '(max-width: 760px) 80vw, 50vw' : '(max-width: 760px) 46vw, 25vw'} /></motion.span><span className="mos-c">{t.items[f]}</span></button>
               </motion.li>
             ))}
           </AnimatePresence>
@@ -79,6 +79,6 @@ export default function Projects() {
       </div>
       <Compare />
       {ready && createPortal(<AnimatePresence>{id && <Viewer key="v" ids={list.map((i) => i[0])} id={id} set={set} />}</AnimatePresence>, document.body)}
-    </>
+    </MotionConfig>
   );
 }

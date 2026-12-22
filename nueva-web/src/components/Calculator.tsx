@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useContent } from '../content';
 import { calcula, type Casa } from '../lib/calculo';
 import { day, fmtHour, useHours } from '../lib/day';
@@ -18,7 +18,7 @@ export function Dawn() {
     h.current!.style.opacity = String(smooth(p, 0.05, 0.26));
     h.current!.style.transform = `translate3d(0,${((1 - k) * 12 - out * 8).toFixed(2)}vh,0)`;
   });
-  return <section ref={ref} className="dawn"><div className="dawn-pin wrap"><h2 ref={h} className="d1" id="calculadora" data-offset="0">{t.title}</h2></div></section>;
+  return <section ref={ref} className="dawn"><div className="dawn-pin wrap"><h2 ref={h} className="d1" id="calculadora" data-offset="0" aria-label={t.title}>{t.title.split(' ').map((w, i) => <Fragment key={i}><span className="dw" data-w={w} aria-hidden="true"><span>{w}</span></span>{' '}</Fragment>)}</h2></div></section>;
 }
 
 const W = 1200, H = 360, PT = 26, PB = 34;

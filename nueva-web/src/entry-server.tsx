@@ -4,7 +4,10 @@ import App from './App';
 import { setServerLocation } from './lib/router';
 import { headTags } from './seo';
 import { SITE } from './lib/site';
+import { traePagina } from './pages';
+import { PAGES } from './lib/urls';
 export { allPageIds } from './seo';
+export const prepara = () => Promise.all([...PAGES, '/404' as const].map(traePagina));
 export { pathFor } from './lib/urls';
 export { SITE };
 /** En las demos de rama Netlify da la dirección real: así la imagen al compartir por WhatsApp funciona. */
