@@ -50,7 +50,7 @@ export const es = {
     bill: 'Pago de luz al mes', when: 'Gasto más luz', day: 'De día', night: 'Tarde y noche',
     battery: 'Con batería', car: 'Con coche eléctrico',
     result: 'De tu factura, cubrirías', months: 'al mes, aproximadamente', panels: 'placas', year: 'kWh al año', self: 'de tu energía, de tu tejado',
-    legend: { sun: 'Lo que da el sol', use: 'Lo que gasta tu casa', bat: 'Lo que pone la batería' },
+    legend: { sun: 'Lo que da el sol', use: 'Lo que gasta tu casa', bat: 'Lo que pone la batería', net: 'Lo que pone la red' },
     chart: 'Un día despejado en tu casa', tableTitle: 'Ver los datos en una tabla', hour: 'Hora',
     note: 'Cálculo orientativo con datos medios de la zona. No es un presupuesto.',
     cta: 'Pedir el cálculo de verdad',

@@ -52,7 +52,7 @@ export const en: Content = {
     bill: 'Monthly electricity bill', when: 'I use most electricity', day: 'In the day', night: 'Evenings and nights',
     battery: 'With battery', car: 'With an electric car',
     result: 'Of your bill, you would cover', months: 'a month, roughly', panels: 'panels', year: 'kWh a year', self: 'of your energy, from your roof',
-    legend: { sun: 'What the sun gives', use: 'What your home uses', bat: 'What the battery adds' },
+    legend: { sun: 'What the sun gives', use: 'What your home uses', bat: 'What the battery adds', net: 'What the grid adds' },
     chart: 'A clear day at your home', tableTitle: 'See the data as a table', hour: 'Time',
     note: 'Rough estimate using average local data. This is not a quote.',
     cta: 'Ask for the real figure',

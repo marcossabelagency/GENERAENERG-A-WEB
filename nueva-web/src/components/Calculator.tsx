@@ -36,10 +36,10 @@ export function Calculator() {
   useHours(ref, 32.6, 34.6);
   // la gráfica y las cifras no saltan: van hasta su nuevo valor
   useEffect(() => {
-    const n = r.hours.length, sun = new Array(n).fill(0), use = new Array(n).fill(0), bat = new Array(n).fill(0), num = [0, 0, 0, 0]; let top = 4, seen = false, still = 0;
+    const n = r.hours.length, sun = new Array(n).fill(0), use = new Array(n).fill(0), bat = new Array(n).fill(0), net = new Array(n).fill(0), num = [0, 0, 0, 0]; let top = 4, seen = false, still = 0;
     const io = new IntersectionObserver((e) => { seen = seen || e[0].isIntersecting; }, { rootMargin: '0px 0px -20% 0px' }); io.observe(svg.current!);
     const q = (s: string) => svg.current!.querySelector(s)!;
-    const pSun = q('.c-sun'), pSunL = q('.c-sun-l'), pUse = q('.c-use'), pBat = q('.c-bat'), grid = [...svg.current!.querySelectorAll<SVGGElement>('.c-grid')];
+    const pSun = q('.c-sun'), pSunL = q('.c-sun-l'), pUse = q('.c-use'), pBat = q('.c-bat'), pNet = q('.c-net'), grid = [...svg.current!.querySelectorAll<SVGGElement>('.c-grid')];
     let last = goal.current;
     const off = onFrame((_, dt) => {
       if (!seen) return;
@@ -47,10 +47,11 @@ export function Calculator() {
       const k = 1 - Math.exp(-dt * 6), end = still > 1.5 ? 1 : k;
       let m = 0; for (const o of g.hours) m = Math.max(m, o.sun, o.use);
       top += (m * 1.08 - top) * end;
-      for (let i = 0; i < n; i++) { const o = g.hours[i]; sun[i] += (o.sun - sun[i]) * end; use[i] += (o.use - use[i]) * end; bat[i] += (o.bat - bat[i]) * end; }
+      for (let i = 0; i < n; i++) { const o = g.hours[i]; sun[i] += (o.sun - sun[i]) * end; use[i] += (o.use - use[i]) * end; bat[i] += (o.bat - bat[i]) * end; net[i] += (o.net - net[i]) * end; }
       const y = (v: number) => H - PB - (v / top) * (H - PT - PB);
       pSun.setAttribute('d', area(sun, null, y)); pSunL.setAttribute('d', line(sun, y)); pUse.setAttribute('d', line(use, y));
       pBat.setAttribute('d', area(use, use.map((u, i) => u - bat[i]), y));
+      pNet.setAttribute('d', area(use.map((u, i) => u - bat[i]), use.map((u, i) => u - bat[i] - net[i]), y)); // lo que falta cuando no hay sol y la batería se ha gastado
       const step = top > 9 ? 4 : top > 4.5 ? 2 : 1; grid.forEach((e, i) => { const v = (i + 1) * step; e.style.opacity = v < top ? '1' : '0'; e.setAttribute('transform', `translate(0 ${y(v).toFixed(1)})`); e.querySelector('text')!.textContent = `${v} kW`; });
       svg.current!.dataset.top = String(top);
       [g.saving, g.panels, g.year, g.self].forEach((v, i) => { num[i] += (v - num[i]) * end; });
@@ -67,7 +68,7 @@ export function Calculator() {
     const top = +(svg.current!.dataset.top || 4), y = (v: number) => H - PB - (v / top) * (H - PT - PB), d = cur.current!.querySelectorAll('circle'); d[0].setAttribute('cy', String(y(o.sun))); d[1].setAttribute('cy', String(y(o.use)));
     tip.current!.style.left = `${x * 100}%`; tip.current!.style.setProperty('--tx', x > 0.7 ? '-104%' : '4%');
     const f = (v: number) => `${v.toFixed(1).replace('.', lang === 'es' ? ',' : '.')} kW`;
-    const b2 = tip.current!.querySelectorAll('b'); b2[0].textContent = fmtHour(o.h); b2[1].textContent = f(o.sun); b2[2].textContent = f(o.use); b2[3].textContent = f(o.bat);
+    const b2 = tip.current!.querySelectorAll('b'); b2[0].textContent = fmtHour(o.h); b2[1].textContent = f(o.sun); b2[2].textContent = f(o.use); b2[3].textContent = f(o.bat); b2[4].textContent = f(o.net);
   };
   const leave = () => { day.hold = null; cur.current!.style.opacity = tip.current!.style.opacity = '0'; };
   const Sw = ({ k, label }: { k: 'battery' | 'car'; label: string }) => <button type="button" role="switch" aria-checked={casa[k]} className="sw" onClick={() => set((s) => ({ ...s, [k]: !s[k] }))}><i aria-hidden="true" /><span>{label}</span></button>;
@@ -90,23 +91,23 @@ export function Calculator() {
         </Rise>
       </div>
       <figure className="chart">
-        <figcaption><b>{t.chart}</b><span className="lg"><i className="k-sun" />{t.legend.sun}</span><span className="lg"><i className="k-use" />{t.legend.use}</span><span className="lg" style={{ opacity: casa.battery ? 1 : 0.35 }}><i className="k-bat" />{t.legend.bat}</span></figcaption>
+        <figcaption><b>{t.chart}</b><span className="lg"><i className="k-sun" />{t.legend.sun}</span><span className="lg"><i className="k-use" />{t.legend.use}</span><span className="lg" style={{ opacity: casa.battery ? 1 : 0.35 }}><i className="k-bat" />{t.legend.bat}</span><span className="lg"><i className="k-net" />{t.legend.net}</span></figcaption>
         <div className="chart-b" onPointerMove={(e) => point(e.clientX)} onPointerDown={(e) => point(e.clientX)} onPointerLeave={leave} onPointerCancel={leave}>
-          <svg ref={svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`${t.chart}: ${t.legend.sun}, ${t.legend.use}, ${t.legend.bat}`}>
+          <svg ref={svg} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`${t.chart}: ${t.legend.sun}, ${t.legend.use}, ${t.legend.bat}, ${t.legend.net}`}>
             <defs><linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c9dc1c" stopOpacity=".85" /><stop offset="1" stopColor="#c9dc1c" stopOpacity=".08" /></linearGradient></defs>
             {[0, 1, 2, 3].map((i) => <g key={i} className="c-grid"><line x2={W} /><text>0</text></g>)}
-            <path className="c-sun" fill="url(#gSun)" /><path className="c-bat" /><path className="c-sun-l" /><path className="c-use" />
+            <path className="c-sun" fill="url(#gSun)" /><path className="c-net" /><path className="c-bat" /><path className="c-sun-l" /><path className="c-use" />
             <line className="c-base" x2={W} y1={H - PB} y2={H - PB} />
             <g ref={cur} className="c-cur"><line y1={PT - 10} y2={H - PB} /><circle r="5" className="d-sun" /><circle r="5" className="d-use" /></g>
           </svg>
           <div className="c-x" aria-hidden="true">{[0, 4, 8, 12, 16, 20, 24].map((h) => <span key={h} style={{ left: `${(h / 24) * 100}%` }}>{h === 24 ? '24:00' : fmtHour(h)}</span>)}</div>
-          <div ref={tip} className="tip" aria-hidden="true"><b /><span><i className="k-sun" />{t.legend.sun}<b /></span><span><i className="k-use" />{t.legend.use}<b /></span><span><i className="k-bat" />{t.legend.bat}<b /></span></div>
+          <div ref={tip} className="tip" aria-hidden="true"><b /><span><i className="k-sun" />{t.legend.sun}<b /></span><span><i className="k-use" />{t.legend.use}<b /></span><span><i className="k-bat" />{t.legend.bat}<b /></span><span><i className="k-net" />{t.legend.net}<b /></span></div>
         </div>
       </figure>
       <div className="calc-end">
         <Btn href={waLink(t.waText(casa.bill, r.panels, casa.battery, casa.car))}>{t.cta}</Btn>
         <div><p>{t.note}</p>
-          <details><summary>{t.tableTitle}</summary><div className="tbl"><table><thead><tr><th>{t.hour}</th><th>{t.legend.sun} (kW)</th><th>{t.legend.use} (kW)</th><th>{t.legend.bat} (kW)</th></tr></thead><tbody>{r.hours.filter((_, i) => i % 8 === 0).map((o) => <tr key={o.h}><th scope="row">{fmtHour(o.h)}</th><td>{o.sun.toFixed(1)}</td><td>{o.use.toFixed(1)}</td><td>{o.bat.toFixed(1)}</td></tr>)}</tbody></table></div></details></div>
+          <details><summary>{t.tableTitle}</summary><div className="tbl"><table><thead><tr><th>{t.hour}</th><th>{t.legend.sun} (kW)</th><th>{t.legend.use} (kW)</th><th>{t.legend.bat} (kW)</th><th>{t.legend.net} (kW)</th></tr></thead><tbody>{r.hours.filter((_, i) => i % 8 === 0).map((o) => <tr key={o.h}><th scope="row">{fmtHour(o.h)}</th><td>{o.sun.toFixed(1)}</td><td>{o.use.toFixed(1)}</td><td>{o.bat.toFixed(1)}</td><td>{o.net.toFixed(1)}</td></tr>)}</tbody></table></div></details></div>
       </div>
     </section>
   );
