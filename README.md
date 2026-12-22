@@ -1,3 +1,5 @@
+> **Versión anterior.** La web oficial de Genera Energía es la de [`nueva-web/`](nueva-web/) desde el 22/12/2026. Lo que sigue describe la versión antigua.
+
 # Genera Energía · Web V1
 
 Web de Genera Energía, instalación de placas solares en la Marina Alta. Web estática (HTML, CSS y JavaScript), sin dependencias: se publica tal cual en cualquier hosting (Netlify, Vercel, GitHub Pages).

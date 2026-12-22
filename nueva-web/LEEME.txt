@@ -2,6 +2,7 @@ GENERA ENERGÍA · WEB V1 (rediseño «Un día de sol») · 21/12/2026
 ================================================================
 CLIENTE (enlaces y Trello): Genera Energía
 RONDAS: 0 de 2
+WEB OFICIAL de Genera Energía desde el 22/12/2026. Todos los cambios se hacen en esta carpeta.
 
 QUÉ ES
   Rediseño completo, hecho desde cero. La web anterior está en la rama v1-anterior.

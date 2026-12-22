@@ -1,3 +1,7 @@
+*** VERSIÓN ANTERIOR (19/11/2026). NO TRABAJAR AQUÍ. ***
+La web OFICIAL de Genera Energía está en la carpeta nueva-web/ (desde el 22/12/2026).
+Los archivos sueltos de esta carpeta se guardan solo como copia.
+
 GENERA ENERGÍA · WEB V1 · 19/11/2026
 ====================================
 

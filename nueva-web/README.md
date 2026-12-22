@@ -1,4 +1,6 @@
-# Genera Energía · web nueva
+# Genera Energía · web oficial
+
+Web oficial desde el 22/12/2026. Todos los cambios se hacen aquí.
 
 Vite + React 19 + TypeScript, CSS propio, framer-motion, three.js (solo la casa 3D, carga diferida) y lenis.
 
