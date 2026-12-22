@@ -7,3 +7,7 @@ launch.json
 FOTOS-*/
 .claude/
 PLAN-*.md
+
+# Claves y configuración privada: nunca a GitHub
+.env
+.env.*

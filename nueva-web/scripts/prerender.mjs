@@ -11,6 +11,7 @@
  *   · robots.txt    cerrado mientras sea demo (INDEXABLE = false en src/lib/site.ts)
  *   · _redirects    para Netlify: cada dirección limpia (/servicios) sirve su archivo (servicios.html)
  *   · 404.html      página de "no existe"
+ *   · .well-known/security.txt  a quién avisar si alguien encuentra un fallo de seguridad
  *   · _headers      pone en la lista blanca (CSP) la huella de los scripts sueltos de index.html
  */
 import { createHash } from 'node:crypto';
@@ -120,6 +121,10 @@ User-agent: *
 Disallow: /
 `;
 await writeFile(path.join(DIST, 'robots.txt'), robots);
+
+// Contacto para avisar de un fallo de seguridad (correo público de la agencia). Renovar la fecha cada año.
+await mkdir(path.join(DIST, '.well-known'), { recursive: true });
+await writeFile(path.join(DIST, '.well-known/security.txt'), `Contact: mailto:info.webypunto@gmail.com\nExpires: 2027-12-21T00:00:00.000Z\nPreferred-Languages: es, en\nCanonical: ${SITE_URL}/.well-known/security.txt\n`);
 
 // Netlify: cada dirección limpia sirve su archivo; lo que no existe, la 404
 const redirects = [
